@@ -284,6 +284,7 @@ body.wide .kbar{position:static;flex-direction:row;width:auto;margin:0 0 14px}
 .bcol .blgs{min-width:230px}
 </style>
 <style>.sc{font-size:12px;margin-top:4px;opacity:.9}</style>
+<style>#topBtn{position:fixed;right:14px;bottom:76px;z-index:9997;width:44px;height:44px;border-radius:50%;border:1px solid #9fa2a8;background:#f1f1f3;color:#1f2937;font-size:22px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}html.kilit #topBtn{display:none!important}</style>
 </head><body>
 <style>html.kilit .w{visibility:hidden}#pk{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(160deg,#c6c8cc,#8c8f95);color:#1b1d22;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}html.kilit #pk{display:flex}#pk h2{margin:0;font-size:20px}#pk p{margin:0;font-size:14px;color:#4f525a;min-height:18px;text-align:center}#pk .d{display:flex;gap:12px}#pk .d i{width:14px;height:14px;border-radius:50%;border:2px solid #4f525a}#pk .d i.o{background:#0f8a63;border-color:#0f8a63}#pk .g{display:grid;grid-template-columns:repeat(3,72px);gap:12px}#pk .g button{height:72px;border-radius:50%;border:1px solid #9fa2a8;background:#f1f1f3;color:#1b1d22;font-size:26px;font-family:inherit}#pk .g button:active{background:#d3d5d9}#pk .g button:disabled{visibility:hidden}#pkb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9998;width:44px;height:44px;border-radius:50%;border:1px solid #9fa2a8;background:#f1f1f3;font-size:20px}html.kilit #pkb{display:none}</style>
 <div id="pk"><h2 id="pkt"></h2><p id="pkm"></p><div class="d" id="pkd"></div><div class="g" id="pkg"></div></div>
@@ -1829,7 +1830,7 @@ function cats(){const v=$("fCat").value,sa=+$("fAcc").value,lim=kind==="gelir"&&
  $("fCat").innerHTML=`<option value="" disabled selected hidden>Kategori seç...</option>`+list.map(c=>`<option>${esc(c)}</option>`).join("");if(list.includes(v))$("fCat").value=v;else if(lim)$("fCat").value="Borç Ödemesi"}
 function addCat(){const i=$("cN");const n=i.value.trim();if(!n)return;const l=S.cats[kind];if(!l.some(x=>x.toLowerCase()===n.toLowerCase())){l.push(n);save()}catOpen=true;cats();render();$("cN").focus()}
 function accForm(a){return `<div class="af"><input id="aN" placeholder="Hesap adı" value="${a?esc(a.name):""}"><select id="aT">${TYPES.map(t=>`<option ${a&&a.type===t?"selected":""}>${t}</option>`).join("")}</select><input id="aV" type="text" inputmode="text" autocomplete="off" step="0.01" placeholder="Açılış bakiyesi (₺) — borçluysanız eksi yazın" value="${a&&a.open?a.open:""}"><input id="aL" type="text" inputmode="decimal" autocomplete="off" step="0.01" placeholder="Tanımlı limit (₺) — örn. 250000" value="${a&&a.limit!==undefined?a.limit:""}"><input id="aK" type="text" inputmode="decimal" autocomplete="off" step="0.01" placeholder="Kullanılabilir limit (₺) — şu anki" value="${a&&a.kul!==undefined?kulOf(a).toFixed(2):""}"><input id="aI" placeholder="IBAN — TR'den sonraki rakamlar (isteğe bağlı)" value="${a&&a.iban?esc(ibnNum(a)):""}"><div class="row" style="margin:0 0 8px;align-items:center;grid-template-columns:1fr auto auto"><span style="font-size:12px;color:var(--mu)">Kutu rengi</span><input id="aC" type="color" value="${bkOf(a||{name:""})||"#5b5e66"}" style="width:46px;height:34px;padding:2px"><button class="sm" data-cclr="1" type="button">Otomatik</button></div><div class="row" style="margin:0 0 8px;align-items:center;grid-template-columns:1fr auto auto"><span style="font-size:12px;color:var(--mu)">Logo <span id="aLs">${a&&a.logo?"(yüklü)":"(yok)"}</span></span><label class="sm" style="cursor:pointer">Yükle<input id="aLf" type="file" accept="image/*" style="display:none"></label><button class="sm" data-lclr="1" type="button">Kaldır</button></div><input type="hidden" id="aCa" value="${a&&a.color?1:0}"><div class="row" style="margin:0"><button class="save" id="aOk" style="margin:0">Kaydet</button><button class="sm" id="aNo" style="border-radius:10px">Vazgeç</button></div></div>`}
-function render(){
+function render(){dhSnap();
  if(filt)try{localStorage.setItem("cuzdanim_lastacc",filt)}catch(e){}
  $("debtCard").style.display=filt?"none":"";
  {const ac=$("save").closest(".card");if(ac)ac.style.display=filt?"":"none";$("accs").className=filt?"accs one":"accs"}
@@ -2003,7 +2004,7 @@ function copyTxt(t,btn){const o=btn.textContent,done=()=>{btn.textContent="✓ K
  const fb=()=>{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="Kopyalanamadı"}ta.remove()};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()}
 
-const dhNetVal=()=>{const borc=(S.debts||[]).reduce((q,d)=>{const r=remOf(d);return q+(r>0.005?r:0)},0);const alac=S.accs.filter(a=>a.type==="Borçlu").reduce((q,a)=>q+alacakOf(a.id),0);const cash=S.accs.filter(a=>a.type!=="Kredi Kartı"&&a.type!=="Borçlu").reduce((q,a)=>q+Math.max(0,bal(a.id)),0);return borc-alac-cash};
+const dhNetVal=()=>{const borc=(S.debts||[]).reduce((q,d)=>{const r=remOf(d);return q+(r>0.005?r:0)},0);const alac=S.accs.filter(a=>a.type==="Borçlu").reduce((q,a)=>q+alacakOf(a.id),0);const cash=S.accs.filter(a=>a.type!=="Borçlu"&&a.limit===undefined).reduce((q,a)=>q+Math.max(0,bal(a.id)),0);return borc-alac-cash};
 const dhSnap=()=>{try{if(!S.debtHist)S.debtHist={};const hk=todayS().slice(0,7);const t=dhNetVal();if(S.debtHist[hk]!==t){S.debtHist[hk]=t;save()}}catch(e){}};
 window.dhManual=()=>{const m=document.getElementById("dhM"),a=document.getElementById("dhA");if(!m||!a)return;let s=String(a.value).trim();if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const v=parseFloat(s);if(isNaN(v)){alert("Geçerli bir tutar gir");return}if(!S.debtHist)S.debtHist={};S.debtHist[m.value]=Math.round(v*100)/100;save();render()};
 /* ===== BORÇLARIM SAYFASI ===== */
@@ -2074,7 +2075,7 @@ function renderB(){const root=$("pgB");if(!root)return;
  const ad=[],adT=0;
  const dl=S.debts||[],act=dl.filter(d=>remOf(d)>0.005),dT=act.reduce((q,d)=>q+remOf(d),0),mT=act.reduce((q,d)=>q+(d.monthly||0),0);
  const total=adT+dT;
- const bacs=S.accs.filter(a=>a.type==="Borçlu"),alT=bacs.reduce((q,a)=>q+alacakOf(a.id),0),net=alT-total;
+ const bacs=S.accs.filter(a=>a.type==="Borçlu"),alT=bacs.reduce((q,a)=>q+alacakOf(a.id),0),net=alT+S.accs.filter(a=>a.type!=="Borçlu"&&a.limit===undefined).reduce((q,a)=>q+Math.max(0,bal(a.id)),0)-total;
  const trd2=d=>{const q=String(d||"").split("-");return q.length===3?q[2]+"."+q[1]+"."+q[0]:"—"};
  /* bu ay ödenecekler (Ödemeler sayfasından) */
  const P=S.pay,up=[];if(P)P.items.forEach(it=>{const c=P.cells[Y+"|"+it.id+"|"+MO];if(c&&c.a>0&&!c.p)up.push({n:it.name,a:c.a,d:dayOf(it),c:it.color})});
@@ -3821,4 +3822,26 @@ function applyPgOrd(){var box=document.querySelector(".pgs");if(!box)return;pgOr
  applyPgOrd();
 })();
 </script>
+<button id="topBtn" type="button" aria-label="Sayfanın en üstüne git" title="Sayfanın en üstüne git">↑</button>
+<script>(function(){
+ var b=document.getElementById("topBtn");if(!b)return;
+ function place(){
+  var ref=document.getElementById("asBtn"),lk=document.getElementById("pkb");
+  var el=(ref&&ref.offsetParent!==null&&ref.getBoundingClientRect().height>0)?ref:lk;
+  if(!el){b.style.display="none";return}
+  var r=el.getBoundingClientRect();
+  var room=window.innerHeight-r.top+8;
+  b.style.bottom=room+"px";
+  b.style.display=(document.documentElement.classList.contains("kilit"))?"none":"flex";
+ }
+ b.addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:"smooth"});
+  document.documentElement.scrollTop=0;document.body.scrollTop=0;
+ });
+ window.addEventListener("resize",place);
+ window.addEventListener("scroll",place,{passive:true});
+ new MutationObserver(place).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+ setInterval(place,800);
+ place();
+})();</script>
 </body></html>
