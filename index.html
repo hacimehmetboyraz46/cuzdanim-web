@@ -1772,7 +1772,8 @@ const isK=id=>{const a=S.accs.find(x=>x.id===id);return !!a&&a.type==="Kredi Kar
 const alacakOf=id=>((S.accs.find(x=>x.id===id)||{}).open||0)-balTx(id);
 const todayS=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const futOf=a=>{const t0=todayS();return Math.max(0,S.tx.filter(t=>t.acc===a.id&&t.date>t0).reduce((q,t)=>q+(t.kind==="gider"?t.amt:-t.amt),0))};
-const dSig=a=>a.type==="Borçlu"?0:(a.limit!==undefined&&a.kul!==undefined?a.limit-kulOf(a)-futOf(a):-bal(a.id)-futOf(a));
+const kkBorc=a=>S.tx.filter(t=>t.acc===a.id).reduce((q,t)=>q+(t.kind==="gider"?t.amt:-t.amt),0);
+const dSig=a=>a.type==="Borçlu"?0:(a.limit!==undefined&&a.kul!==undefined?kkBorc(a):-bal(a.id)-futOf(a));
 const payOf=a=>{const n=new Date();return S.tx.filter(t=>{const d=new Date(t.date+"T00:00");return t.acc===a.id&&t.kind==="gelir"&&d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()}).reduce((q,t)=>q+t.amt,0)};
 const debtBox=a=>{const v=-dSig(a);const c=v>0.005?"#0f8a63":(v<-0.005?"#d92d20":"var(--mu)");return `<div class="debt${v<-0.005?" on":""}"><span>Güncel Bakiye</span><b style="color:${c}">${fmt(v)}</b></div>`};
 const debtOf=a=>a.type==="Borçlu"?0:a.limit!==undefined&&a.kul!==undefined?Math.max(0,a.limit-kulOf(a)-futOf(a)):(bal(a.id)<0?Math.max(0,-bal(a.id)-futOf(a)):0);
@@ -1877,7 +1878,7 @@ function render(){dhSnap();
  const rb={},run={};[...S.tx].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).forEach(t=>{run[t.acc]=(run[t.acc]||0)+(isB(t.acc)?(t.kind==="gider"?t.amt:-t.amt):(t.kind==="gelir"?t.amt:-t.amt));rb[t.id]=run[t.acc]});
  $("hmon").textContent=AY[month]+" "+year;
  const L=S.tx.filter(t=>(!filt||t.acc===filt)&&t.date.slice(0,7)===year+"-"+String(month+1).padStart(2,"0")).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
- {const FA=filt?S.accs.find(a=>a.id===filt):null,fb=!!(FA&&isB(filt)),dv=fb?-balTx(filt):(FA?debtOf(FA):S.accs.reduce((x,a)=>x+debtOf(a),0));$("gbl").textContent=fb?"KALAN ALACAK":"GÜNCEL BORÇ";$("gb").textContent=fmt(dv);$("gb").style.color=fb?"var(--ac)":(dv>0.005?"var(--rd)":"var(--mu)")}
+ {const FA=filt?S.accs.find(a=>a.id===filt):null,fb=!!(FA&&isB(filt)),dv=fb?-balTx(filt):(FA?(FA.limit!==undefined&&FA.kul!==undefined?Math.max(0,kkBorc(FA)):debtOf(FA)):S.accs.reduce((x,a)=>x+debtOf(a),0));$("gbl").textContent=fb?"KALAN ALACAK":"GÜNCEL BORÇ";$("gb").textContent=fmt(dv);$("gb").style.color=fb?"var(--ac)":(dv>0.005?"var(--rd)":"var(--mu)")}
  $("list").innerHTML=L.length?L.map(t=>{const a=S.accs.find(x=>x.id===t.acc),p=t.date.split("-"),i=t.kind==="gelir";
   return `<div class="tx"><div class="ic ${i?"":"e"}"><svg viewBox="0 0 24 24">${i?'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>':'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>'}</svg></div><div><b>${esc(t.desc||t.cat)}</b><small>${esc(a?a.name:"-")} • ${esc(t.cat)} • ${p[2]}.${p[1]}.${p[0]}${t.date>todayS()?" • ⏳ gelecek taksit":""}</small></div><div class="amt ${i?"i":"e"}">${i?"+":"-"}${fmt(t.amt)}<small class="rb" style="color:${rb[t.id]<0?"var(--rd)":"var(--mu)"}">${isB(t.acc)?"Kalan alacak":"İşlem sonu bakiye"}: ${fmt(rb[t.id])}</small></div>${t.kind==="gider"&&isK(t.acc)&&!t.tk?`<button class="ib" data-tk="${t.id}" title="Taksitlendir">⇆</button>`:""}<button class="ib" data-t="${t.id}" title="Düzenle"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" data-x="${t.id}" title="Sil"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>${tkOpen===t.id?`<div class="bpay" style="margin:0 0 8px 50px"><input id="tkn" type="number" min="2" max="60" placeholder="Kaç taksit? (örn. 6)"><div class="apb"><button class="save" data-tkok="${t.id}" style="margin:0;flex:1">Taksitlendir</button><button class="sm" data-tkc="1">Vazgeç</button></div><div class="hint">Bu harcama taksit sayısına bölünür. İlk taksit bu tarihte, sonrakiler her ay işlenir.</div></div>`:""}`}).join(""):`<div class="empty">Bu ayda hareket yok</div>`;
 }
@@ -2006,7 +2007,7 @@ function copyTxt(t,btn){const o=btn.textContent,done=()=>{btn.textContent="✓ K
 
 const dhNetVal=()=>{const borc=(S.debts||[]).reduce((q,d)=>{const r=remOf(d);return q+(r>0.005?r:0)},0);const alac=S.accs.filter(a=>a.type==="Borçlu").reduce((q,a)=>q+alacakOf(a.id),0);const cash=S.accs.filter(a=>a.type!=="Borçlu"&&a.limit===undefined).reduce((q,a)=>q+Math.max(0,bal(a.id)),0);return borc-alac-cash};
 const dhSnap=()=>{try{if(!S.debtHist)S.debtHist={};const hk=todayS().slice(0,7);const t=dhNetVal();if(S.debtHist[hk]!==t){S.debtHist[hk]=t;save()}}catch(e){}};
-window.dhManual=()=>{const m=document.getElementById("dhM"),a=document.getElementById("dhA");if(!m||!a)return;let s=String(a.value).trim();if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const v=parseFloat(s);if(isNaN(v)){alert("Geçerli bir tutar gir");return}if(!S.debtHist)S.debtHist={};S.debtHist[m.value]=Math.round(v*100)/100;save();render()};
+window.dhManual=()=>{const m=document.getElementById("dhM"),a=document.getElementById("dhA");if(!m||!a)return;let s=String(a.value).trim();if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const v=parseFloat(s);if(isNaN(v)){alert("Geçerli bir tutar gir");return}if(!S.debtHist)S.debtHist={};S.debtHist[m.value]=Math.round(-v*100)/100;save();render()};
 /* ===== BORÇLARIM SAYFASI ===== */
 const BPAL=["#d92d20","#f59e0b","#3b82f6","#8b5cf6","#10b981","#ec4899","#64748b","#14b8a6"];
 let bForm=null,bPay=null,bDelPend=null,bLend=false,bCol=null,bOpen={},bSpend=null,bEdit=null,bDelM=null,bMore=null,bPE=null;
@@ -2110,10 +2111,10 @@ function renderB(){const root=$("pgB");if(!root)return;
  for(let i=11;i>=0;i--){const k=dhKey(dhNow.getFullYear(),dhNow.getMonth()-i),pk=dhKey(dhNow.getFullYear(),dhNow.getMonth()-i-1);dhRows.push({m:dhMN[new Date(dhNow.getFullYear(),dhNow.getMonth()-i,1).getMonth()],v:dhH[k],pv:dhH[pk]})}
  const dhMax=Math.max(1,...dhRows.map(r=>Math.abs(r.v||0)));
  const dhHtml=dhRows.map(r=>{const has=r.v!==undefined;const bh=has?Math.max(2,Math.round(Math.abs(r.v)/dhMax*140)):0;let df="",col="var(--mu)";
-  if(has&&r.pv!==undefined){const d=r.v-r.pv;const pc=r.pv>0.005?` · %${(d/r.pv*100).toFixed(1).replace(".",",")}`:"";col=Math.abs(d)<0.005?"var(--mu)":(d>0?"var(--rd)":"var(--ac)");df=`${d>=0?"+":"-"}${fmt(Math.abs(d))}${pc}`}else if(has){df="—"}
-  return `<div style="flex:1;min-width:64px;text-align:center"><div style="font-size:11px;min-height:16px">${has?fmt(r.v):""}</div><div style="height:140px;display:flex;align-items:flex-end;justify-content:center"><div style="width:70%;height:${bh}px;background:${r.v<0?"linear-gradient(#4ade80,#15803d)":"linear-gradient(#f87171,#b91c1c)"};border-radius:6px 6px 0 0"></div></div><div style="font-size:12px;font-weight:700;margin-top:4px">${r.m}</div><div style="font-size:11px;color:${col};min-height:30px">${df}</div></div>`}).join("");
+  if(has&&r.pv!==undefined){const d=r.v-r.pv;const pc=r.pv>0.005?` · %${(d/r.pv*100).toFixed(1).replace(".",",")}`:"";col=Math.abs(d)<0.005?"var(--mu)":(d>0?"var(--rd)":"var(--ac)");df=`${d>0.005?"-":"+"}${fmt(Math.abs(d))}${pc}`}else if(has){df="—"}
+  return `<div style="flex:1;min-width:64px;text-align:center"><div style="font-size:11px;min-height:16px">${has?(r.v>0.005?"-":"")+fmt(Math.abs(r.v)):""}</div><div style="height:140px;display:flex;align-items:flex-end;justify-content:center"><div style="width:70%;height:${bh}px;background:${r.v<0?"linear-gradient(#4ade80,#15803d)":"linear-gradient(#f87171,#b91c1c)"};border-radius:6px 6px 0 0"></div></div><div style="font-size:12px;font-weight:700;margin-top:4px">${r.m}</div><div style="font-size:11px;color:${col};min-height:30px">${df}</div></div>`}).join("");
  const dhOpt=[];for(let i=11;i>=0;i--){const k=dhKey(dhNow.getFullYear(),dhNow.getMonth()-i),dd=new Date(dhNow.getFullYear(),dhNow.getMonth()-i,1);dhOpt.push(`<option value="${k}">${dhMN[dd.getMonth()]} ${dd.getFullYear()}</option>`)}
- const dhForm=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px"><select id="dhM" style="padding:6px;border-radius:8px;border:1px solid #64748b;background:transparent;color:inherit">${dhOpt.join("")}</select><input id="dhA" type="text" inputmode="decimal" placeholder="Net borç ₺" style="padding:6px;border-radius:8px;border:1px solid #64748b;background:transparent;color:inherit;width:130px"><button class="sm" type="button" onclick="dhManual()">Geçmiş ay kaydet</button></div>`;
+ const dhForm=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px"><select id="dhM" style="padding:6px;border-radius:8px;border:1px solid #64748b;background:transparent;color:inherit">${dhOpt.join("")}</select><input id="dhA" type="text" inputmode="decimal" placeholder="Net durum ₺ (borç ise eksi)" style="padding:6px;border-radius:8px;border:1px solid #64748b;background:transparent;color:inherit;width:130px"><button class="sm" type="button" onclick="dhManual()">Geçmiş ay kaydet</button></div>`;
  h+=`<div class="card" style="margin-bottom:12px"><div class="bt"><h2>AYLIK NET BORÇ TAKİBİ</h2></div><div style="display:flex;overflow-x:auto;padding-bottom:6px">${dhHtml}</div><div style="font-size:12px;opacity:.7;margin-top:4px">Net borç = borçlar − alacaklar − hesap parası. Kırmızı: net borç var. Yeşil: alacak ve para borçtan fazla. Her çubuk ayın son açılışındaki değer.</div>${dhForm}</div>`;
  h+=`<div class="bsec red">BORÇLARIM</div>`;
  /* kredi & taksit */
@@ -3828,11 +3829,8 @@ function applyPgOrd(){var box=document.querySelector(".pgs");if(!box)return;pgOr
 <script>(function(){
  var b=document.getElementById("topBtn");if(!b)return;
  function place(){
-  var ref=document.getElementById("asBtn"),lk=document.getElementById("pkb");
-  var el=(ref&&ref.offsetParent!==null&&ref.getBoundingClientRect().height>0)?ref:lk;
-  if(!el){b.style.display="none";return}
-  var r=el.getBoundingClientRect();
-  var room=window.innerHeight-r.top+8;
+  var top=null;["asBtn","pkb","fab"].forEach(function(id){var e=document.getElementById(id);if(!e)return;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.height<1||cs.display==="none"||cs.visibility==="hidden")return;if(r.left<window.innerWidth/2||r.top<window.innerHeight/2)return;if(top===null||r.top<top)top=r.top});
+  var room=top===null?76:window.innerHeight-top+8;
   b.style.bottom=room+"px";
   b.style.display=(document.documentElement.classList.contains("kilit"))?"none":"flex";
  }
