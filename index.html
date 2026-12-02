@@ -1968,7 +1968,7 @@ document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest
  cs[c.dataset.col]=c.classList.contains("closed");try{localStorage.setItem("cuzdanim_cc",JSON.stringify(cs))}catch(x){}});
 function ccSet(c,closed){c.classList.toggle("closed",closed);let cs={};try{cs=JSON.parse(localStorage.getItem("cuzdanim_cc")||"{}")}catch(x){}cs[c.dataset.col]=closed;try{localStorage.setItem("cuzdanim_cc",JSON.stringify(cs))}catch(x){}}
 function openCard(key){
- const G={debt:()=>$("debtCard"),catg:()=>$("catSum").closest(".card"),cate:()=>$("catSumG").closest(".card"),list:()=>$("list").closest(".card")}[key];
+ const G={debt:()=>$("debtCard"),catg:()=>$("catSum").closest(".card"),cate:()=>$("catSumG").closest(".card"),list:()=>$("list").closest(".card")}[key];if(!G)return;
  if(lastKey===key){const c0=G();if(c0&&c0.offsetParent!==null&&!c0.classList.contains("closed")){ccSet(c0,true);lastKey=null;return}}
  lastKey=key;if(page!=="w"){page="w";pageSw()}
  if(key==="debt"&&filt)filt=0;if(key==="cate"&&filt&&isB(filt))filt=0;
