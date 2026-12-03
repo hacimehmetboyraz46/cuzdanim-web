@@ -3000,7 +3000,7 @@ html.t-patron #pkb{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 (function(){
 const T="cuzdanim_theme",H=document.documentElement,M={w:["🏠","Cüzdan"],p:["💳","Ödemeler"],y:["📈","Yatırım"],b:["🤝","Borç/Alacak"],f:["🏡","Fuzul"],r:["📊","Raporlar"]};
 document.querySelectorAll(".pgb").forEach(b=>{const m=M[b.dataset.pg]||["•",b.textContent.slice(0,9)];b.dataset.i=m[0];b.dataset.s=m[1]});
-const TH=[["classic","Klasik","#c6c8cc","#8c8f95","#4f525a","#0f8a63"],["patron","Patron","#0b2150","#2f6bff","#2f6bff","#c9d6f5"],["okyanus","Okyanus","#bfe9de","#5fb9a4","#0b7a6a","#ffffff"],["gece","Gece","#0d1020","#1b2140","#5ee0b0","#7c8cff"],["gul","Gül","#fbd7e3","#e89ab3","#c2456b","#fff7fa"],["altin","Altın","#f3e4b5","#c9a14a","#a77a12","#fffbef"],["lavanta","Lavanta","#d9cdf3","#8f76d1","#7048c4","#f8f6fd"],["kiremit","Kiremit","#f1d3bd","#c46f48","#b5502a","#fdf6f0"],["cam","Cam ✨","#3b1f8f","#c026d3","#22d3ee","#f472b6"],["panel","Panel ✦","#0b0a10","#2b2849","#8b6cf0","#6fd3d9"],["banknot","Banknot ₺","#E6EBE7","#1F2A44","#2C5C8F","#2F6B4F"]];
+const TH=[["classic","Klasik","#c6c8cc","#8c8f95","#4f525a","#0f8a63"],["patron","Patron","#0b2150","#2f6bff","#2f6bff","#c9d6f5"],["okyanus","Okyanus","#bfe9de","#5fb9a4","#0b7a6a","#ffffff"],["gece","Gece","#0d1020","#1b2140","#5ee0b0","#7c8cff"],["gul","Gül","#fbd7e3","#e89ab3","#c2456b","#fff7fa"],["altin","Altın","#f3e4b5","#c9a14a","#a77a12","#fffbef"],["lavanta","Lavanta","#d9cdf3","#8f76d1","#7048c4","#f8f6fd"],["kiremit","Kiremit","#f1d3bd","#c46f48","#b5502a","#fdf6f0"],["cam","Cam ✨","#3b1f8f","#c026d3","#22d3ee","#f472b6"],["panel","Panel ✦","#0b0a10","#2b2849","#8b6cf0","#6fd3d9"]];
 const cur=()=>{try{const v=localStorage.getItem(T);return TH.some(t=>t[0]===v)?v:"classic"}catch(e){return "classic"}};
 const ap=()=>{const c=cur();TH.forEach(t=>H.classList.remove("t-"+t[0]));if(c!=="classic")H.classList.add("t-"+c);document.querySelectorAll(".th-opt").forEach(o=>o.classList.toggle("on",o.dataset.th===c))};
 const setTh=c=>{try{localStorage.setItem(T,c)}catch(e){}ap()};
@@ -3094,72 +3094,6 @@ html.t-cam .ib:hover{color:#fff}
 @media(max-width:700px){html.t-cam .pgs{background:rgba(24,17,64,.62)!important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-top:1px solid rgba(255,255,255,.2)!important}
 html.t-cam .pgs .pgb{background:transparent;border:0}
 html.t-cam .pgs .pgb.on{background:linear-gradient(135deg,rgba(139,92,246,.7),rgba(236,72,153,.7))}}
-</style>
-<style id="theme-banknot">
-html.t-banknot{--bg:#E6EBE7;--card:#F4F6F3;--bd:#C2CBC5;--in:#EDF1EE;--tx:#1F2A44;--mu:#5B6577;--ac:#2F6B4F;--rd:#A63A3A;--pt:#1F2A44;--pl2:#EDF1EE;--pl3:#F4F6F3;--plg:#F4F6F3;--bn-serif:Georgia,"Noto Serif","Droid Serif","Times New Roman",serif;--bn-blue:#2C5C8F;--bn-brown:#B0683A;color-scheme:light}
-html.t-banknot body{background:#E6EBE7!important;color:var(--tx)}
-html.t-banknot .top h1{font-family:var(--bn-serif);font-weight:700;letter-spacing:-.3px;color:#1F2A44}
-html.t-banknot .logo{background:#1F2A44;color:#E6EBE7;box-shadow:none;border-radius:8px}
-html.t-banknot .card{background:#F4F6F3!important;border:1px solid #C2CBC5!important;border-radius:8px!important;box-shadow:none!important}
-html.t-banknot .card .card{background:#EDF1EE!important}
-html.t-banknot :is(.pgb,.card h2,.bt h2){text-transform:none;letter-spacing:0}
-html.t-banknot :is(.tb,.m,.kb,.pgb,.sm,.rbtn,.xcl){background:#F4F6F3;color:#1F2A44;border:1px solid #C2CBC5;box-shadow:none;border-radius:6px}
-html.t-banknot .m{border-radius:99px}
-html.t-banknot :is(.tb,.m,.kb,.pgb,.sm,.rbtn):hover{background:#fff;filter:none}
-html.t-banknot :is(.tb.on,.pgb.on){background:#1F2A44;color:#F4F6F3;border-color:#1F2A44}
-html.t-banknot .m.on{background:var(--bn-blue);color:#fff;border-color:var(--bn-blue);box-shadow:none}
-html.t-banknot kbd{background:#E6EBE7;border-color:#C2CBC5;color:#1F2A44}
-html.t-banknot .save{background:var(--bn-blue);color:#fff;border:1px solid var(--bn-blue);box-shadow:none;border-radius:6px}
-html.t-banknot :is(input,select,textarea):focus-visible,html.t-banknot :is(button,.pgb,.m,.tb,.kb):focus-visible{outline:2px solid var(--bn-blue);outline-offset:2px}
-html.t-banknot :is(#cikisBtn,#themeBtn,#tourBtn,#pkb,#topBtn){background:#F4F6F3!important;color:#1F2A44!important;border:1px solid #C2CBC5!important;box-shadow:none!important}
-html.t-banknot #fab{background:var(--bn-blue);color:#fff;box-shadow:0 4px 14px rgba(31,42,68,.3)}
-html.t-banknot :is(.sv,.amt,.rb,.sdebt b,.bal,.cct b,.debt b){font-family:var(--bn-serif);font-variant-numeric:tabular-nums lining-nums;font-weight:700;letter-spacing:-.2px}
-html.t-banknot [style*="color:#d92d20"],html.t-banknot [style*="color: #d92d20"],html.t-banknot [style*="color:#b42318"],html.t-banknot [style*="color:#c0392b"]{color:#A63A3A!important}
-html.t-banknot [style*="color:#0f8a63"],html.t-banknot [style*="color: #0f8a63"]{color:#2F6B4F!important}
-html.t-banknot .rbar i[style*="#f59e0b"]{background:var(--bn-brown)!important}
-/* Cüzdan: banknot bakiye kartı + sade özet satırı */
-html.t-banknot #pgW .g4{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin-bottom:18px}
-html.t-banknot #pgW .g4>.card{background:transparent!important;border:0!important;border-top:1px solid #C2CBC5!important;border-bottom:1px solid #C2CBC5!important;border-radius:0!important;padding:14px 16px}
-html.t-banknot #pgW .g4>.card:nth-child(2),html.t-banknot #pgW .g4>.card:nth-child(3){border-left:1px solid #C2CBC5!important}
-html.t-banknot #pgW .g4>.card .sv{font-size:22px;margin-top:6px}
-html.t-banknot #pgW .g4>.card:nth-child(4){order:-1;grid-column:1/-1;position:relative;overflow:hidden;margin-bottom:16px;padding:22px 26px 30px;border:1px solid #1F2A44!important;border-radius:4px!important;background:linear-gradient(100deg,#F6F7F2 0%,#EEF2F0 52%,#E1E9F0 100%)!important;box-shadow:inset 0 0 0 5px #F4F6F3,inset 0 0 0 6px rgba(31,42,68,.55)!important}
-html.t-banknot #pgW .g4>.card:nth-child(4)>:not(.bn-deco){position:relative;z-index:1;max-width:62%}
-html.t-banknot #pgW .g4>.card:nth-child(4) .sl{font-size:15px;color:#1F2A44;font-weight:600}
-html.t-banknot #pgW .g4>.card:nth-child(4) .sv{font-size:46px;line-height:1.05;margin-top:8px;color:#1F2A44;letter-spacing:-1px}
-html.t-banknot #pgW .g4>.card:nth-child(4) .sv.r{color:#A63A3A}
-html.t-banknot #pgW .g4>.card:nth-child(4) .sdebt{border-top:1px dashed rgba(31,42,68,.35);max-width:340px;font-size:13px}
-html.t-banknot .bn-deco{position:absolute;inset:0;pointer-events:none}
-html.t-banknot .bn-ros{position:absolute;right:28px;top:50%;width:170px;height:170px;transform:translateY(-54%)}
-html.t-banknot .bn-ros path{fill:none;stroke:var(--bn-blue);stroke-width:.55;stroke-opacity:.6}
-html.t-banknot .bn-ros .bn-in{stroke:var(--bn-brown);stroke-opacity:.55}
-html.t-banknot .bn-ros text{font:700 30px var(--bn-serif);fill:var(--bn-blue);fill-opacity:.75}
-html.t-banknot .bn-mt{position:absolute;left:12px;right:12px;bottom:12px;font:700 6.5px/1 system-ui,sans-serif;letter-spacing:.9px;color:rgba(31,42,68,.42);white-space:nowrap;overflow:hidden}
-@media(prefers-reduced-motion:no-preference){html.t-banknot .bn-ros path{stroke-dasharray:1;stroke-dashoffset:1;animation:bnDraw 1.8s ease-out forwards}html.t-banknot .bn-ros path:nth-child(odd){animation-delay:.12s}}
-@keyframes bnDraw{to{stroke-dashoffset:0}}
-html.t-banknot .acc{background:#F4F6F3;border:1px solid #C2CBC5;border-radius:6px}
-html.t-banknot .acc.bk{border-color:#C2CBC5}
-html.t-banknot .acc.bk .t{background:transparent!important;color:#1F2A44!important;border-left:5px solid var(--bk);border-bottom:1px dashed #C2CBC5;border-radius:6px 0 0 0;margin:-14px -14px 12px;padding:12px 14px}
-html.t-banknot .acc.bk .t small,html.t-banknot .acc.bk .t .ib{color:#5B6577!important;opacity:1}
-html.t-banknot .acc .t b{font-size:15px}
-html.t-banknot .ic{background:#E6EBE7;color:#1F2A44}
-html.t-banknot .acc.bk .t .ic:not(.lg){background:var(--bk);color:#fff}
-html.t-banknot .acc .bal{font-size:20px}
-html.t-banknot .rbar,html.t-banknot .bbar{background:#DCE3DE}
-html.t-banknot .bhero{background:#1F2A44;border-radius:8px;box-shadow:none}
-html.t-banknot .bhv{font-family:var(--bn-serif);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.6px;color:#F2A8A2}
-html.t-banknot .bhv.gr{color:#A7D8BC}
-html.t-banknot .bhg div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:6px}
-@media(max-width:700px){
-html.t-banknot #pgW .g4>.card{padding:10px 8px}
-html.t-banknot #pgW .g4>.card .sv{font-size:clamp(14px,4.4vw,18px)}
-html.t-banknot #pgW .g4>.card .sc{font-size:10.5px}
-html.t-banknot #pgW .g4>.card:nth-child(4){padding:18px 18px 32px}
-html.t-banknot #pgW .g4>.card:nth-child(4)>:not(.bn-deco){max-width:100%}
-html.t-banknot #pgW .g4>.card:nth-child(4) .sv{font-size:34px}
-html.t-banknot .bn-ros{width:120px;height:120px;right:-18px;opacity:.55}
-html.t-banknot .pgs{background:#F4F6F3!important;border-top:1px solid #C2CBC5!important}
-html.t-banknot .pgs .pgb{background:transparent;border:0}
-html.t-banknot .pgs .pgb.on{background:#1F2A44;color:#F4F6F3}}
 </style>
 <style id="theme-panel">
 html.t-panel{--bg:#0b0a10;--card:#17161f;--bd:#2a2934;--in:#1f1e29;--tx:#f4f3f8;--mu:#8f8da3;--ac:#5fd4c4;--rd:#ff7b8a;--pt:#c9b8ff;--pl2:#201f2a;--pl3:#1b1a24;--plg:#2b2849;--ybg:#1f1e29;--ycard:#17161f;--ybd:#2a2934;--ymu:#8f8da3;color-scheme:dark;background:#0b0a10}
@@ -3665,7 +3599,7 @@ const KB=[
 {id:"pin",t:"PIN, parmak izi ve uygulama kilidi",k:["pin","kilit","parmak izi","yuz tanima","biyometrik","kilit ac","sifre koy","uygulama sifresi"],
  s:["İlk açılışta bir <b>PIN</b> belirlersin, her açılışta sorulur.","Parmak izi için <b>Raporlar → Görünüm ve güvenlik → Parmak izi girişini etkinleştir</b>'e bas.","PIN yedek olarak her zaman durur."],img:[rep([])],tip:"PIN yalnızca o cihazda saklanır. Unutursan uygulama verisini temizleyip hesabınla tekrar girersin (bulutta verilerin durur). Giriş yapmadan kullandıysan veri silinir, dikkat.",go:[["Raporlar'ı aç",tab("r")]],rel:["guvenlik"]},
 {id:"tema",t:"Temayı veya karanlık modu nasıl değiştiririm?",k:["tema","karanlik","koyu","gece modu","renk","gorunum","patron","klasik","dark"],
- s:["Üstteki <b>🎨</b> butonu tema penceresini açar, 11 temadan birini seçebilirsin.","Klasik temada <b>🌙</b> ile karanlık modu aç/kapat.","Tercihin cihazda hatırlanır."],img:[topb(["tema","dark"])],tip:"Patron temasında sekmeler yanda (bilgisayar) ya da altta (telefon) görünür.",go:[["Temayı değiştir",topbtn("themeBtn")]],rel:[]},
+ s:["Üstteki <b>🎨</b> butonu tema penceresini açar, 10 temadan birini seçebilirsin.","Klasik temada <b>🌙</b> ile karanlık modu aç/kapat.","Tercihin cihazda hatırlanır."],img:[topb(["tema","dark"])],tip:"Patron temasında sekmeler yanda (bilgisayar) ya da altta (telefon) görünür.",go:[["Temayı değiştir",topbtn("themeBtn")]],rel:[]},
 {id:"senkron",t:"Veriler görünmüyor ya da senkron hatası var",k:["senkron","hata","gorunmuyor","veri gelmiyor","kayboldu","yuklenmiyor","calismiyor","permission","verilerim yok","baska cihaz","bulut","eski veri"],
  s:["İnternet bağlantını kontrol et.","Aynı e-posta ve şifreyle giriş yaptığından emin ol (başka hesapta veri farklı olur).","Üstten <b>Çıkış</b> yapıp tekrar giriş yap.","Hata sürerse üstteki hata yazısını not et ve geliştiriciye ilet."],img:[sync()],tip:"<b>permission-denied</b> hatası Firebase güvenlik kuralından gelir. Kuralı yöneticinin düzeltmesi gerekir.",go:[],rel:["cikis","giris"]},
 {id:"guvenlik",t:"Verilerim güvende mi, başkası görebilir mi?",k:["guvenli","guvenlik","gizlilik","baskasi gorur","kimse goremez","veri guvenligi","kisisel veri","emniyet"],
@@ -4316,21 +4250,6 @@ html.t-panel #calc .cg .eq,html.t-cam #calc .cg .eq{background:#8b6cf0;color:#ff
  window.addEventListener("keydown",e=>{if(!isOn()||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
   const k=e.key,m={Enter:"=","=":"=",Backspace:"back",Delete:"C",Escape:"x",",":".",".":".",x:"*",X:"*","*":"*","/":"/","+":"+","-":"-","%":"%"};
   let c=/^\d$/.test(k)?k:m[k];if(!c)return;e.preventDefault();e.stopPropagation();if(c==="x")close();else press(c)},true);
-})();
-</script>
-<script id="banknot-js">
-(function(){
- const H=document.documentElement,NS="http://www.w3.org/2000/svg";
- function ros(){const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","-100 -100 200 200");s.setAttribute("class","bn-ros");
-  const ring=(R,A,n,cnt,cls)=>{for(let k=0;k<cnt;k++){let d="";for(let i=0;i<=360;i++){const t=i/360*2*Math.PI,r=R+A*Math.sin(n*t+k*Math.PI/cnt);d+=(i?"L":"M")+(r*Math.cos(t)).toFixed(2)+","+(r*Math.sin(t)).toFixed(2)}const p=document.createElementNS(NS,"path");p.setAttribute("d",d+"Z");p.setAttribute("pathLength","1");if(cls)p.setAttribute("class",cls);s.appendChild(p)}};
-  ring(78,14,11,9,"");ring(50,9,17,7,"bn-in");ring(28,6,9,5,"");
-  const t=document.createElementNS(NS,"text");t.setAttribute("text-anchor","middle");t.setAttribute("dominant-baseline","central");t.textContent="₺";s.appendChild(t);return s}
- function deco(){const sb=document.getElementById("sb");if(!sb)return;const c=sb.closest(".card");if(!c)return;let d=c.querySelector(":scope>.bn-deco");
-  if(!H.classList.contains("t-banknot")){if(d)d.remove();return}
-  if(d)return;d=document.createElement("div");d.className="bn-deco";d.setAttribute("aria-hidden","true");d.appendChild(ros());
-  const m=document.createElement("div");m.className="bn-mt";m.textContent="CÜZDANIM ₺ ".repeat(60);d.appendChild(m);c.insertBefore(d,c.firstChild)}
- new MutationObserver(deco).observe(H,{attributes:true,attributeFilter:["class"]});
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",deco);else deco();
 })();
 </script>
 <script id="panel-js">
