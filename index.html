@@ -3000,7 +3000,7 @@ html.t-patron #pkb{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 (function(){
 const T="cuzdanim_theme",H=document.documentElement,M={w:["🏠","Cüzdan"],p:["💳","Ödemeler"],y:["📈","Yatırım"],b:["🤝","Borç/Alacak"],f:["🏡","Fuzul"],r:["📊","Raporlar"]};
 document.querySelectorAll(".pgb").forEach(b=>{const m=M[b.dataset.pg]||["•",b.textContent.slice(0,9)];b.dataset.i=m[0];b.dataset.s=m[1]});
-const TH=[["classic","Klasik","#c6c8cc","#8c8f95","#4f525a","#0f8a63"],["patron","Patron","#0b2150","#2f6bff","#2f6bff","#c9d6f5"],["okyanus","Okyanus","#bfe9de","#5fb9a4","#0b7a6a","#ffffff"],["gece","Gece","#0d1020","#1b2140","#5ee0b0","#7c8cff"],["gul","Gül","#fbd7e3","#e89ab3","#c2456b","#fff7fa"],["altin","Altın","#f3e4b5","#c9a14a","#a77a12","#fffbef"],["lavanta","Lavanta","#d9cdf3","#8f76d1","#7048c4","#f8f6fd"],["kiremit","Kiremit","#f1d3bd","#c46f48","#b5502a","#fdf6f0"]];
+const TH=[["classic","Klasik","#c6c8cc","#8c8f95","#4f525a","#0f8a63"],["patron","Patron","#0b2150","#2f6bff","#2f6bff","#c9d6f5"],["okyanus","Okyanus","#bfe9de","#5fb9a4","#0b7a6a","#ffffff"],["gece","Gece","#0d1020","#1b2140","#5ee0b0","#7c8cff"],["gul","Gül","#fbd7e3","#e89ab3","#c2456b","#fff7fa"],["altin","Altın","#f3e4b5","#c9a14a","#a77a12","#fffbef"],["lavanta","Lavanta","#d9cdf3","#8f76d1","#7048c4","#f8f6fd"],["kiremit","Kiremit","#f1d3bd","#c46f48","#b5502a","#fdf6f0"],["cam","Cam ✨","#3b1f8f","#c026d3","#22d3ee","#f472b6"]];
 const cur=()=>{try{const v=localStorage.getItem(T);return TH.some(t=>t[0]===v)?v:"classic"}catch(e){return "classic"}};
 const ap=()=>{const c=cur();TH.forEach(t=>H.classList.remove("t-"+t[0]));if(c!=="classic")H.classList.add("t-"+c);document.querySelectorAll(".th-opt").forEach(o=>o.classList.toggle("on",o.dataset.th===c))};
 const setTh=c=>{try{localStorage.setItem(T,c)}catch(e){}ap()};
@@ -3043,6 +3043,57 @@ html.t-patron .card small,html.t-patron .card .sl{color:#4a5b82}
 html.t-patron .card svg text{fill:#4a5b82!important}
 html.t-patron #pgW .g4>.card,html.t-patron #pgW .g4>.card *{color:#fff!important}
 html.t-patron .card .rtop span{color:#2b3d6b}
+</style>
+<style id="theme-cam">
+html.t-cam{--bg:#120d33;--card:#231b56;--bd:rgba(255,255,255,.22);--in:rgba(255,255,255,.09);--tx:#f6f4ff;--mu:#c4bfe8;--ac:#4ff0b4;--rd:#ff7a93;--pt:#efeaff;--pl2:rgba(255,255,255,.10);--pl3:rgba(255,255,255,.06);--plg:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.08));--ybg:rgba(255,255,255,.05);--ycard:rgba(255,255,255,.09);--ybd:rgba(255,255,255,.2);--ymu:#c4bfe8;color-scheme:dark;background:#120d33}
+html.t-cam body{background:transparent!important;color:var(--tx)}
+html.t-cam body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 18%,rgba(139,92,246,.85),transparent 42%),radial-gradient(circle at 88% 12%,rgba(34,211,238,.55),transparent 38%),radial-gradient(circle at 78% 72%,rgba(236,72,153,.6),transparent 42%),radial-gradient(circle at 18% 86%,rgba(251,146,60,.38),transparent 36%),linear-gradient(160deg,#160f3d,#1d1350 45%,#0e1a42)}
+html.t-cam .card{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05))!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.24)!important;border-radius:20px;box-shadow:0 10px 32px rgba(10,4,40,.38),inset 0 1px 0 rgba(255,255,255,.28)!important;color:var(--tx)}
+html.t-cam .card .card{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.t-cam .card small,html.t-cam .card .sl{color:var(--mu)}
+html.t-cam .card svg text{fill:var(--mu)}
+html.t-cam .top h1{color:#fff;text-shadow:0 2px 14px rgba(139,92,246,.6)}
+html.t-cam .logo{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;box-shadow:0 6px 18px rgba(236,72,153,.45)}
+html.t-cam .yr{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+html.t-cam option{background:#231b56;color:#fff}
+html.t-cam input::placeholder{color:#a9a3d6}
+html.t-cam select:focus,html.t-cam input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(192,132,252,.25)}
+html.t-cam :is(#cikisBtn,#themeBtn,#tourBtn,#pkb,#topBtn){background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(10,4,40,.3)}
+html.t-cam #darkBtn{display:none!important}
+html.t-cam.dark{filter:none!important}
+html.t-cam :is(.tb,.m,.kb,.pgb,.sm,.rbtn,.xcl){background:rgba(255,255,255,.10);color:#ebe7ff;border:1px solid rgba(255,255,255,.2);box-shadow:none}
+html.t-cam :is(.tb,.m,.kb,.pgb,.sm,.rbtn):hover{background:rgba(255,255,255,.18)}
+html.t-cam :is(.tb.on,.m.on,.pgb.on),html.t-cam .save{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(236,72,153,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+html.t-cam .acc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+html.t-cam .acc.bk{border-color:color-mix(in srgb,var(--bk) 70%,transparent)}
+html.t-cam .acc.bk .t{box-shadow:inset 0 -1px 0 rgba(255,255,255,.18)}
+html.t-cam .ic{background:rgba(255,255,255,.16);color:#fff}
+html.t-cam #pgW .g4>.card{color:#fff}
+html.t-cam #pgW .g4>.card:nth-child(1){background:linear-gradient(135deg,rgba(52,211,153,.42),rgba(255,255,255,.06))!important;border-color:rgba(110,231,183,.55)!important;box-shadow:0 10px 30px rgba(16,185,129,.28),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html.t-cam #pgW .g4>.card:nth-child(2){background:linear-gradient(135deg,rgba(251,113,133,.45),rgba(255,255,255,.06))!important;border-color:rgba(253,164,175,.55)!important;box-shadow:0 10px 30px rgba(244,63,94,.28),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html.t-cam #pgW .g4>.card:nth-child(3){background:linear-gradient(135deg,rgba(56,189,248,.42),rgba(255,255,255,.06))!important;border-color:rgba(125,211,252,.55)!important;box-shadow:0 10px 30px rgba(14,165,233,.28),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html.t-cam #pgW .g4>.card:nth-child(4){background:linear-gradient(135deg,rgba(251,191,36,.40),rgba(255,255,255,.06))!important;border-color:rgba(252,211,77,.55)!important;box-shadow:0 10px 30px rgba(245,158,11,.26),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html.t-cam #pgW .g4>.card .sv{text-shadow:0 2px 12px rgba(0,0,0,.25)}
+html.t-cam #fab{background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 8px 24px rgba(236,72,153,.5)}
+html.t-cam #fabS button{background:rgba(35,27,86,.92);border-color:rgba(255,255,255,.25)}
+html.t-cam .rbar{background:rgba(255,255,255,.14)}
+html.t-cam .pt th.hk{background:rgba(139,92,246,.55)}
+html.t-cam .pt .st{background:rgba(255,255,255,.1);color:#fff}
+html.t-cam .debt.on span{color:#ffb3c1}
+html.t-cam [style*="color:#d92d20"],html.t-cam [style*="color: #d92d20"],html.t-cam [style*="color:#b42318"],html.t-cam [style*="color:#c0392b"]{color:#ff8fa3!important}
+html.t-cam [style*="color:#0f8a63"],html.t-cam [style*="color: #0f8a63"]{color:#5ef0b8!important}
+html.t-cam #pgY{--ybg:rgba(255,255,255,.08);--ycard:rgba(255,255,255,.09);--ytx:#f6f4ff;--ymu:#c4bfe8;--ybd:rgba(255,255,255,.22);--ygold:#fcd34d;--ystk:#7dd3fc;--yok:#5ef0b8;--ybad:#ff8fa3}
+html.t-cam #pgY button:not(.yeni):not([type=submit]):not(.x){background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24)}
+html.t-cam #pgY .tabs button.on{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-color:rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(236,72,153,.4)}
+html.t-cam #pgY .hero{border:1px solid rgba(255,255,255,.2)}
+html.t-cam .bsec.red{background:rgba(255,122,147,.18);color:#ffb3c1;border:1px solid rgba(255,122,147,.35)}
+html.t-cam .bsec.green{background:rgba(94,240,184,.15);color:#a7f3d0;border:1px solid rgba(94,240,184,.35)}
+html.t-cam .bhero{background:linear-gradient(135deg,rgba(15,10,45,.62),rgba(40,20,90,.45));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 32px rgba(10,4,40,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+html.t-cam .ib{color:var(--mu)}
+html.t-cam .ib:hover{color:#fff}
+@media(max-width:700px){html.t-cam .pgs{background:rgba(24,17,64,.62)!important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-top:1px solid rgba(255,255,255,.2)!important}
+html.t-cam .pgs .pgb{background:transparent;border:0}
+html.t-cam .pgs .pgb.on{background:linear-gradient(135deg,rgba(139,92,246,.7),rgba(236,72,153,.7))}}
 </style>
 <style id="tour-css">
 #tour{position:fixed;inset:0;z-index:99990;display:none;background:linear-gradient(160deg,#071330,#0d2a63 60%,#123a82);color:#fff;overflow:hidden}
@@ -3270,7 +3321,7 @@ const KB=[
 {id:"pin",t:"PIN, parmak izi ve uygulama kilidi",k:["pin","kilit","parmak izi","yuz tanima","biyometrik","kilit ac","sifre koy","uygulama sifresi"],
  s:["İlk açılışta bir <b>PIN</b> belirlersin, her açılışta sorulur.","Parmak izi için <b>Raporlar → Görünüm ve güvenlik → Parmak izi girişini etkinleştir</b>'e bas.","PIN yedek olarak her zaman durur."],img:[rep([])],tip:"PIN yalnızca o cihazda saklanır. Unutursan uygulama verisini temizleyip hesabınla tekrar girersin (bulutta verilerin durur). Giriş yapmadan kullandıysan veri silinir, dikkat.",go:[["Raporlar'ı aç",tab("r")]],rel:["guvenlik"]},
 {id:"tema",t:"Temayı veya karanlık modu nasıl değiştiririm?",k:["tema","karanlik","koyu","gece modu","renk","gorunum","patron","klasik","dark"],
- s:["Üstteki <b>🎨</b> butonu tema penceresini açar, 8 temadan birini seçebilirsin.","Klasik temada <b>🌙</b> ile karanlık modu aç/kapat.","Tercihin cihazda hatırlanır."],img:[topb(["tema","dark"])],tip:"Patron temasında sekmeler yanda (bilgisayar) ya da altta (telefon) görünür.",go:[["Temayı değiştir",topbtn("themeBtn")]],rel:[]},
+ s:["Üstteki <b>🎨</b> butonu tema penceresini açar, 9 temadan birini seçebilirsin.","Klasik temada <b>🌙</b> ile karanlık modu aç/kapat.","Tercihin cihazda hatırlanır."],img:[topb(["tema","dark"])],tip:"Patron temasında sekmeler yanda (bilgisayar) ya da altta (telefon) görünür.",go:[["Temayı değiştir",topbtn("themeBtn")]],rel:[]},
 {id:"senkron",t:"Veriler görünmüyor ya da senkron hatası var",k:["senkron","hata","gorunmuyor","veri gelmiyor","kayboldu","yuklenmiyor","calismiyor","permission","verilerim yok","baska cihaz","bulut","eski veri"],
  s:["İnternet bağlantını kontrol et.","Aynı e-posta ve şifreyle giriş yaptığından emin ol (başka hesapta veri farklı olur).","Üstten <b>Çıkış</b> yapıp tekrar giriş yap.","Hata sürerse üstteki hata yazısını not et ve geliştiriciye ilet."],img:[sync()],tip:"<b>permission-denied</b> hatası Firebase güvenlik kuralından gelir. Kuralı yöneticinin düzeltmesi gerekir.",go:[],rel:["cikis","giris"]},
 {id:"guvenlik",t:"Verilerim güvende mi, başkası görebilir mi?",k:["guvenli","guvenlik","gizlilik","baskasi gorur","kimse goremez","veri guvenligi","kisisel veri","emniyet"],
