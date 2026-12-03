@@ -1643,7 +1643,7 @@ draw("");
 </script>
 <div class="w">
 <div class="top"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r=".6"/></svg></div><h1>Cüzdanım</h1><select class="yr" id="yr"></select><span id="sync" style="margin-left:auto;font-size:12px;color:var(--mu)"></span><button id="cikisBtn" onclick="window.cuzdanimCikis&&window.cuzdanimCikis()" style="margin-left:8px;padding:6px 10px;border:1px solid #9fa2a8;border-radius:8px;background:#e2e3e6;color:#1b1d22;font-size:12px;font-weight:700;cursor:pointer">Çıkış</button></div>
-<div class="kbar"><button class="kb" data-k="gelir"><kbd>F1</kbd> Gelir Ekle</button><button class="kb" data-k="gider"><kbd>F2</kbd> Gider Ekle</button><button class="kb" data-k="hesap"><kbd>F3</kbd> Hesap Ekle</button><button class="kb" data-k="debt"><kbd>F4</kbd> Günlük Toplam Borç</button><button class="kb" data-k="catg"><kbd>F5</kbd> Kategori Bazında Giderler</button><button class="kb" data-k="cate"><kbd>F6</kbd> Kategori Bazında Gelirler</button><button class="kb" data-k="list"><kbd>F7</kbd> Son Hesap Hareketleri</button><button class="kb" data-k="ara"><kbd>F8</kbd> Ara / Filtrele</button><button class="kb ug" id="ugb" data-ug="undo">↩ Geri Al</button><button class="kb ug" id="ugr" data-ug="redo">↪ İleri Al</button><button class="kb ug" data-ug="list">🕘 Bugünkü İşlemler</button></div>
+<div class="kbar"><button class="kb" data-k="gelir"><kbd>F1</kbd> Gelir Ekle</button><button class="kb" data-k="gider"><kbd>F2</kbd> Gider Ekle</button><button class="kb" data-k="hesap"><kbd>F3</kbd> Hesap Ekle</button><button class="kb" data-k="debt"><kbd>F4</kbd> Günlük Toplam Borç</button><button class="kb" data-k="catg"><kbd>F5</kbd> Kategori Bazında Giderler</button><button class="kb" data-k="cate"><kbd>F6</kbd> Kategori Bazında Gelirler</button><button class="kb" data-k="list"><kbd>F7</kbd> Son Hesap Hareketleri</button><button class="kb" data-k="ara"><kbd>F8</kbd> Ara / Filtrele</button><button class="kb" data-k="calc"><kbd>F9</kbd> Hesap Makinesi</button><button class="kb ug" id="ugb" data-ug="undo">↩ Geri Al</button><button class="kb ug" id="ugr" data-ug="redo">↪ İleri Al</button><button class="kb ug" data-ug="list">🕘 Bugünkü İşlemler</button></div>
 <div class="pgs"><button class="pgb on" data-pg="w">Cüzdan</button><button class="pgb" data-pg="p">Ödemeler</button><button class="pgb" data-pg="y">Yatırımlar</button><button class="pgb" data-pg="b">Borçlarım ve Alacaklarım</button><button class="pgb" data-pg="f">FUZUL EV</button></div>
 <div id="pgW">
 <div class="months" id="tabs"></div>
@@ -1894,7 +1894,7 @@ document.addEventListener("click",e=>{
  else if(b.dataset.cclr){$("aCa").value=0;$("aC").value=bankColor($("aN").value)||"#5b5e66"}
  else if(b.dataset.cp){const a=S.accs.find(x=>x.id===+b.dataset.cp);if(a&&a.iban)copyTxt(ibnNum(a),b)}
  else if(b.dataset.qr){const a=S.accs.find(x=>x.id===+b.dataset.qr);if(a&&a.iban)showQR(a)}
- else if(b.dataset.k){{const k=b.dataset.k;if(k==="gelir"||k==="gider")openAdd(k);else if(k==="hesap")openAcc();else if(k==="ara")window.openAra();else openCard(k)}}
+ else if(b.dataset.k){{const k=b.dataset.k;if(k==="gelir"||k==="gider")openAdd(k);else if(k==="hesap")openAcc();else if(k==="ara")window.openAra();else if(k==="calc")window.openCalc&&window.openCalc();else openCard(k)}}
  else if(b.dataset.dd){openDay[b.dataset.dd]=!openDay[b.dataset.dd];render()}
  else if(b.dataset.dv){dChg=b.dataset.dv==="chg";render()}
  else if(b.dataset.cc){openCat[b.dataset.cc]=!openCat[b.dataset.cc];render()}
@@ -1992,7 +1992,7 @@ function showAdd(){const c=$("save").closest(".card");if(!c)return;c.classList.r
 document.addEventListener("change",e=>{
 if(e.target&&e.target.id==="aC")$("aCa").value=1;
  if(e.target&&e.target.id==="aLf"){const f=e.target.files&&e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const M=96,k=Math.min(1,M/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);let u=cv.toDataURL("image/png");if(u.length>40000){const c2=document.createElement("canvas");c2.width=w;c2.height=h;const x=c2.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);u=c2.toDataURL("image/jpeg",.8)}pendLogo=u;$("aLs").textContent="(yeni logo hazır)"};im.onerror=()=>{$("aLs").textContent="(dosya okunamadı)"};im.src=fr.result};fr.readAsDataURL(f)}});
-document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;const M={F1:()=>openAdd("gelir"),F2:()=>openAdd("gider"),F3:openAcc,F4:()=>openCard("debt"),F5:()=>openCard("catg"),F6:()=>openCard("cate"),F7:()=>openCard("list"),F8:()=>window.openAra()};if(M[e.key]){e.preventDefault();M[e.key]()}});
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;const M={F1:()=>openAdd("gelir"),F2:()=>openAdd("gider"),F3:openAcc,F4:()=>openCard("debt"),F5:()=>openCard("catg"),F6:()=>openCard("cate"),F7:()=>openCard("list"),F8:()=>window.openAra(),F9:()=>window.openCalc&&window.openCalc()};if(M[e.key]){e.preventDefault();M[e.key]()}});
 function qrSvg(t,px,m){try{const {QR,L}=window.__QRC,q=new QR(-1,L.M);q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;return `<svg viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" style="display:block;margin:0 auto;width:${px}px;max-width:100%;height:auto;background:#fff;border-radius:6px;fill:none;stroke:none"><path d="${d}" fill="#000" stroke="none"/></svg>`}catch(e){return ""}}
 function showQR(a){const o=document.createElement("div");o.id="qrov";o.style.cssText="position:fixed;inset:0;background:rgba(20,22,28,.65);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px";
  o.innerHTML=`<div style="background:#fff;border-radius:16px;padding:22px;text-align:center;max-width:440px;width:100%"><div style="font-weight:800;margin-bottom:10px;color:#1b1d22">${esc(a.name)}</div>${qrSvg("TR"+ibnNum(a),380,3)}<div style="font-family:ui-monospace,Consolas,monospace;font-size:12px;margin-top:10px;word-break:break-all;color:#1b1d22"><b style="font-family:system-ui,sans-serif">IBAN</b> TR${esc(ibnNum(a))}</div><div style="font-size:11px;color:#6a6d75;margin-top:8px">Kapatmak için dokunun</div></div>`;o.onclick=()=>o.remove();document.body.appendChild(o)}
@@ -4173,6 +4173,85 @@ function applyPgOrd(){var box=document.querySelector(".pgs");if(!box)return;pgOr
  setInterval(place,800);
  place();
 })();</script>
+<style id="calc-css">
+#calc{position:fixed;right:76px;bottom:24px;z-index:99990;width:300px;background:var(--card,#fff);color:var(--tx,#111);border:1px solid var(--bd,#ccc);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:12px;display:none;user-select:none;font-family:inherit}
+#calc.on{display:block}
+#calc .ch{display:flex;align-items:center;justify-content:space-between;cursor:move;padding:2px 4px 8px;font-weight:800;font-size:14px}
+#calc .ch kbd{margin-left:6px}
+#calc .cx{background:none;border:0;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:2px 8px;border-radius:8px}
+#calc .cd{background:var(--in,#f3f4f6);border:1px solid var(--bd,#ddd);border-radius:14px;padding:10px 12px;text-align:right;margin-bottom:10px;min-height:68px;display:flex;flex-direction:column;justify-content:flex-end}
+#calc .ce{font-size:13px;color:var(--mu,#777);min-height:17px;word-break:break-all}
+#calc .cv{font-size:30px;font-weight:800;letter-spacing:-.5px;word-break:break-all;line-height:1.15}
+#calc .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#calc .cg button{height:48px;border-radius:12px;border:1px solid var(--bd,#ddd);background:var(--pl2,#eef0f3);color:inherit;font:700 19px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#calc .cg button:active{filter:brightness(.9)}
+#calc .cg .op{background:var(--pl3,#dfe3ea);color:var(--ac,#2563eb)}
+#calc .cg .eq{background:var(--ac,#2563eb);color:#fff;border-color:transparent}
+#calc .cg .cl{color:var(--rd,#d92d20)}
+#calc .cf{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+#calc .cf button{height:40px;border-radius:12px;border:1px solid var(--bd,#ddd);background:transparent;color:inherit;font-weight:700;font-size:13px;cursor:pointer}
+#calc .cf button:disabled{opacity:.4;cursor:default}
+@media(max-width:700px){#calc{left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto}#calc .ch{cursor:default}#calc .cg button{height:54px}}
+html.t-panel #calc,html.t-cam #calc{background:#16151e;color:#fff;border-color:#2a2934}
+html.t-panel #calc .cd,html.t-cam #calc .cd{background:#1f1e29;border-color:#2a2934}
+html.t-panel #calc .cg button,html.t-cam #calc .cg button{background:#22212c;border-color:#2a2934}
+html.t-panel #calc .cg .op,html.t-cam #calc .cg .op{background:#2b2849;color:#c9b8ff}
+html.t-panel #calc .cg .eq,html.t-cam #calc .cg .eq{background:#8b6cf0;color:#fff}
+</style>
+<script id="calc-js">
+(function(){
+ let el,toks=[],cur="",done=false,last="",target=null;
+ const R=x=>Math.round(x*1e10)/1e10;
+ const OPS={"+":"+","-":"−","*":"×","/":"÷"};
+ const nf=v=>isFinite(v)?v.toLocaleString("tr-TR",{maximumFractionDigits:8}):"Hata";
+ const fc=s=>{if(s===""||s==="-")return s;const n=s[0]==="-",t=n?s.slice(1):s,[i,d]=t.split(".");return (n?"-":"")+(+i).toLocaleString("tr-TR")+(d!==undefined?","+d:"")};
+ function calc(l){l=l.slice();if(typeof l[l.length-1]==="string")l.pop();if(!l.length)return 0;
+  const a=[l[0]];for(let k=1;k<l.length;k+=2){const o=l[k],v=l[k+1];if(o==="*")a[a.length-1]*=v;else if(o==="/")a[a.length-1]=v===0?NaN:a[a.length-1]/v;else a.push(o,v)}
+  let r=a[0];for(let k=1;k<a.length;k+=2)r=a[k]==="+"?r+a[k+1]:r-a[k+1];return R(r)}
+ const all=()=>cur!==""&&cur!=="-"?toks.concat(+cur):toks;
+ const exprTxt=()=>toks.map(t=>typeof t==="string"?" "+OPS[t]+" ":fc(String(t))).join("")+fc(cur);
+ function show(){if(!el)return;const e=el.querySelector(".ce"),v=el.querySelector(".cv");
+  if(done){e.textContent=last;v.textContent=nf(+cur)}
+  else{e.textContent=exprTxt();const r=calc(all());v.textContent=cur!==""&&toks.length===0?fc(cur):toks.length?nf(r):"0"}
+  const t=el.querySelector("[data-c=to]");t.disabled=!(target&&target.isConnected&&target.offsetParent)}
+ function press(c){
+  if(/^\d$/.test(c)){if(done){toks=[];cur="";done=false}if(cur.replace(/[-.]/g,"").length>=15)return;cur=cur==="0"?c:cur==="-0"?"-"+c:cur+c}
+  else if(c==="."){if(done){toks=[];cur="";done=false}if(!cur.includes("."))cur=(cur===""||cur==="-"?cur+"0":cur)+"."}
+  else if(OPS[c]){done=false;if(cur!==""&&cur!=="-"){toks.push(+cur);cur=""}else if(cur==="-")cur="";
+   if(!toks.length)toks.push(0);if(typeof toks[toks.length-1]==="string")toks[toks.length-1]=c;else toks.push(c)}
+  else if(c==="%"){if(cur===""||cur==="-")return;let v=+cur;const o=toks[toks.length-1];v=(o==="+"||o==="-")?calc(toks.slice(0,-1))*v/100:v/100;cur=String(R(v));done=false}
+  else if(c==="neg"){if(done)done=false;cur=cur[0]==="-"?cur.slice(1):"-"+cur}
+  else if(c==="back"){if(done){done=false;return show()}if(cur!=="")cur=cur.slice(0,-1);else if(toks.length){toks.pop();if(toks.length)cur=String(toks.pop())}}
+  else if(c==="C"){toks=[];cur="";done=false}
+  else if(c==="="){if(done)return;const l=all();if(!l.length)return;const r=calc(l);last=exprTxt().replace(/\s*[+−×÷]\s*$/,"")+" =";toks=[];cur=isFinite(r)?String(r):"";done=true;if(!isFinite(r)){last="Sıfıra bölünmez";cur="0"}}
+  show()}
+ function val(){return done?+cur:calc(all())}
+ function build(){el=document.createElement("div");el.id="calc";el.setAttribute("role","dialog");el.setAttribute("aria-label","Hesap makinesi");
+  const B=(c,t,k)=>'<button type="button" data-c="'+c+'"'+(k?' class="'+k+'"':'')+'>'+t+'</button>';
+  el.innerHTML='<div class="ch"><span>🧮 Hesap Makinesi<kbd>F9</kbd></span><button type="button" class="cx" data-c="x" aria-label="Kapat">×</button></div><div class="cd"><div class="ce"></div><div class="cv">0</div></div><div class="cg">'
+   +B("C","C","cl")+B("back","⌫")+B("%","%","op")+B("/","÷","op")+B("7","7")+B("8","8")+B("9","9")+B("*","×","op")+B("4","4")+B("5","5")+B("6","6")+B("-","−","op")+B("1","1")+B("2","2")+B("3","3")+B("+","+","op")+B("neg","±")+B("0","0")+B(".",",")+B("=","=","eq")
+   +'</div><div class="cf">'+B("to","Tutara yaz")+B("cp","Kopyala")+'</div>';
+  document.body.appendChild(el);
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;
+   if(c==="x")return close();
+   if(c==="to"){if(target&&target.isConnected){const v=val();if(isFinite(v)){target.value=(Math.round(Math.abs(v)*100)/100).toFixed(2).replace(".",",");target.dispatchEvent(new Event("input",{bubbles:true}));target.dispatchEvent(new Event("change",{bubbles:true}));const t=target;toks=[];cur="";done=false;close();try{t.focus()}catch(_){}}}return}
+   if(c==="cp"){const s=nf(val());try{navigator.clipboard.writeText(s).then(()=>{b.textContent="Kopyalandı ✓";setTimeout(()=>b.textContent="Kopyala",1200)},()=>{})}catch(_){}return}
+   press(c)});
+  const h=el.querySelector(".ch");let dr=null;
+  h.addEventListener("pointerdown",e=>{if(e.target.closest("button")||innerWidth<=700)return;const r=el.getBoundingClientRect();dr=[e.clientX-r.left,e.clientY-r.top];h.setPointerCapture(e.pointerId)});
+  h.addEventListener("pointermove",e=>{if(!dr)return;el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,e.clientX-dr[0]))+"px";el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,e.clientY-dr[1]))+"px";el.style.right="auto";el.style.bottom="auto"});
+  h.addEventListener("pointerup",()=>{dr=null})}
+ function open(){if(!el)build();const a=document.activeElement;if(a&&a.matches&&a.matches('input[inputmode="decimal"]')){target=a;const v=trNum(a.value);if(v>0){toks=[];cur=String(v);done=true;last="Tutar alanından"}}else if(!target||!target.isConnected||!target.offsetParent){const f=document.getElementById("fAmt");target=f&&f.offsetParent?f:null}
+  if(a&&a.blur&&a!==document.body)a.blur();el.classList.add("on");show()}
+ function close(){if(el)el.classList.remove("on")}
+ const isOn=()=>el&&el.classList.contains("on");
+ window.openCalc=()=>isOn()?close():open();
+ document.addEventListener("focusin",e=>{const t=e.target;if(t&&t.matches&&t.matches('input[inputmode="decimal"]')&&!(el&&el.contains(t)))target=t});
+ window.addEventListener("keydown",e=>{if(!isOn()||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  const k=e.key,m={Enter:"=","=":"=",Backspace:"back",Delete:"C",Escape:"x",",":".",".":".",x:"*",X:"*","*":"*","/":"/","+":"+","-":"-","%":"%"};
+  let c=/^\d$/.test(k)?k:m[k];if(!c)return;e.preventDefault();e.stopPropagation();if(c==="x")close();else press(c)},true);
+})();
+</script>
 <script id="panel-js">
 (function(){
 const H=document.documentElement;let pn=null,ci=0,hov=null;
