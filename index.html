@@ -2382,14 +2382,17 @@ function oSg(c,v){return Math.abs(v)<0.005?"Denk":(v>0?"+":"−")+oAmt(c,Math.ab
 function oTr(d){const q=String(d||"").split("-");return q.length===3?q[2]+"."+q[1]+"."+q[0]:"—"}
 function oBal(L){const m={};L.forEach(r=>{const o=m[r.c]||(m[r.c]={c:r.c,ver:0,al:0});if(r.y==="g")o.ver+=r.m;else o.al+=r.m});return OC.map(x=>m[x[0]]).filter(Boolean).map(o=>({...o,df:o.al-o.ver}))}
 function oKey(n){return String(n||"").trim().toLocaleUpperCase("tr-TR")}
-function oCard(g){const B=g.L.length>1?oBal(g.L).filter(b=>Math.abs(b.df)>=0.005).map(b=>`<div class="o-b"><span>${OC.find(x=>x[0]===b.c)[1]}</span><small>Götürdüm ${oAmt(b.c,b.ver)} · Getirdi ${oAmt(b.c,b.al)}</small><em class="${b.df<0?"o-up":"o-dn"}">Fark ${oSg(b.c,b.df)}</em></div>`).join(""):"";
+function oCard(g){const BL=oBal(g.L),both=g.L.some(r=>r.y==="g")&&g.L.some(r=>r.y==="a");
+ const lst=k=>BL.filter(b=>b[k]>0.005).map(b=>oAmt(b.c,b[k])).join(" + ")||"—";
+ const B=g.L.length>1?BL.filter(b=>b.ver>0.005&&b.al>0.005&&Math.abs(b.df)>=0.005).map(b=>`<div class="o-b"><span>${OC.find(x=>x[0]===b.c)[1]}</span><small>Götürdüm ${oAmt(b.c,b.ver)} · Getirdi ${oAmt(b.c,b.al)}</small><em class="${b.df<0?"o-up":"o-dn"}">Fark ${oSg(b.c,b.df)}</em></div>`).join(""):"";
+ const T=both?`<div class="o-tot"><div><small>Götürdüklerim</small><b class="o-up">${lst("ver")}</b></div><div><small>Getirdikleri</small><b class="o-dn">${lst("al")}</b></div></div>`:"";
  const E=g.L.map(r=>`<div class="o-e"><span class="o-d">${oTr(r.d)}</span><span class="o-y ${r.y==="g"?"up":"dn"}">${r.y==="g"?"⬆ Götürdüm":"⬇ Getirdi"}</span><b>${oAmt(r.c,r.m)}</b><span class="o-t">${esc(r.t||"")}${r.no?`<small>📝 ${esc(r.no)}</small>`:""}</span><span class="o-x"><button class="ib" data-o="edit" data-i="${r.id}" title="Düzenle">✎</button><button class="ib" data-o="del" data-i="${r.id}" title="Sil">🗑</button></span></div>`).join("");
- return `<div class="o-p"><div class="o-ph"><b>${esc(g.n)}</b><small>${g.L.length} kayıt · son ${oTr(g.last)}</small><button class="sm" data-o="add" data-n="${esc(g.n)}">＋ Bu kişiye ekle</button></div>${B?`<div class="o-bs">${B}</div>`:""}<div class="o-es">${E}</div></div>`}
+ return `<div class="o-p"><div class="o-ph"><b>${esc(g.n)}</b><small>${g.L.length} hareket · son ${oTr(g.last)}</small><button class="sm" data-o="add" data-n="${esc(g.n)}">＋ Bu kişiye ekle</button></div>${T}${B?`<div class="o-bs">${B}</div>`:""}<div class="o-es">${E}</div></div>`}
 function oList(){const q=oKey(window._oQ||""),G={};(S.odn||[]).forEach(r=>{const k=oKey(r.n);(G[k]=G[k]||{n:r.n,L:[]}).L.push(r)});
  let P=Object.values(G).map(g=>{g.L.sort((x,y)=>String(y.d).localeCompare(String(x.d))||y.id-x.id);g.last=g.L[0].d;g.B=oBal(g.L);return g}).filter(g=>!q||oKey(g.n).includes(q)||g.L.some(r=>oKey(r.t).includes(q)||oKey(r.no).includes(q)));
  P.sort((x,y)=>String(y.last).localeCompare(String(x.last)));
  if(!P.length)return `<div class="empty">${(S.odn||[]).length?"Aramana uyan kişi yok.":"Henüz kayıt yok.<br><small>Düğüne götürdüğün çeyreği, sana gelen hediyeyi ya da verdiğin ödüncü “＋ Kayıt Ekle” ile gir.</small>"}</div>`;
- const od=P.filter(g=>g.B.some(b=>b.df>=0.005)),al=P.filter(g=>g.B.some(b=>b.df<=-0.005)),dn=P.filter(g=>g.B.every(b=>Math.abs(b.df)<0.005));
+ const isDn=g=>g.B.every(b=>Math.abs(b.df)<0.005),first=g=>g.L[g.L.length-1].y,dn=P.filter(isDn),od=P.filter(g=>!isDn(g)&&first(g)==="a"),al=P.filter(g=>!isDn(g)&&first(g)==="g");
  const sec=(t,sub,L,c)=>`<div class="o-sec ${c}"><div class="o-sh"><b>${t}</b><small>${sub}</small><em>${L.length} kişi</em></div>${L.length?L.map(oCard).join(""):`<div class="empty" style="padding:14px">Kimse yok.</div>`}</div>`;
  return `<div class="o-two">${sec("Ödüncü Olanlar","Bana getirenler · sıra bende",od,"od")}${sec("Alacağım Olanlar","Benim götürdüklerim · sıra onlarda",al,"al")}</div>${dn.length?sec("Denk Olanlar","Karşılıklı ödeşilmiş",dn,"dn"):""}`}
 function renderO(){const root=$("pgO");if(!root)return;const D=S.odn||[];
@@ -3169,6 +3172,7 @@ html.t-patron .card .rtop span{color:#2b3d6b}
 .o-y.up{background:rgba(217,45,32,.14);color:#d92d20}.o-y.dn{background:rgba(16,185,129,.16);color:#0f8a63}
 .o-x{display:flex;gap:4px}
 .o-t small{display:block;font-size:11px;margin-top:2px}
+.o-tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.o-tot>div{padding:8px 10px;border-radius:10px;background:var(--in);border:1px solid var(--bd)}.o-tot small{display:block;color:var(--mu);font-size:11px}.o-tot b{font-size:13px}
 .o-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .o-sec{border-radius:14px;padding:10px;border:1px solid var(--bd);margin-bottom:12px}
 .o-sec.od{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.4)}
