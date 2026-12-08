@@ -4529,4 +4529,25 @@ try{draw()}catch(err){console.error("panel",err)}
 pages();
 })();
 </script>
+<script id="enter-save">
+/* Enter = Kaydet: bir giriş kutusundayken Enter'a basınca en yakın Kaydet/Ekle/Onayla düğmesine basar */
+(function(){
+const SEL='#save,#aOk,#pOk,button.save,[data-o="save"],[data-tkx="save"],[data-tkx="upd"],[data-tkx="pay"],[data-tpadd],[data-rb="radd"]';
+const SKIP=["asI","pNn","pNd","cN","oQ","fbP","fbE"];
+const vis=b=>b&&!b.disabled&&b.offsetParent!==null;
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.defaultPrevented||window.__offl)return;
+ const t=e.target;if(!t||!t.matches||!t.matches("input,select"))return;
+ if(/^(checkbox|radio|button|submit|reset|file|range|color|search)$/i.test(t.type||""))return;
+ if(SKIP.includes(t.id)||t.closest("form,#catPanel,#tour"))return;
+ let el=t.parentElement,btn=null;
+ for(let i=0;el&&el!==document.body&&i<8;i++,el=el.parentElement){
+  btn=[...el.querySelectorAll(SEL)].find(vis);
+  if(btn||el.matches(".card,.w,[id^='pg']"))break;
+ }
+ if(!btn)return;
+ e.preventDefault();btn.click();
+});
+})();
+</script>
 </body></html>
