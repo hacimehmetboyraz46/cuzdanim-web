@@ -328,11 +328,11 @@ window.trNum=function(v){
    +'<h2 style="margin:0 0 4px;font-size:19px">Cüzdanım</h2>'
    +'<div style="font-size:13px;color:#4f525a;margin-bottom:14px">Tüm cihazlarda senkron için giriş yap</div>'
    +(!GOK()?'':'<button id="fbGo" style="width:100%;padding:12px;border:1px solid #9fa2a8;border-radius:10px;background:#fff;color:#1b1d22;font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-4px;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google ile giriş yap</button><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#4f525a;margin-bottom:10px"><span style="flex:1;height:1px;background:#c5c7cc"></span>veya e-posta ile<span style="flex:1;height:1px;background:#c5c7cc"></span></div>')
-   +'<input id="fbE" type="email" placeholder="E-posta" autocomplete="username" style="width:100%;margin-bottom:8px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px">'
-   +'<input id="fbP" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password" style="width:100%;margin-bottom:10px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px">'
+   +'<input id="fbE" type="email" placeholder="E-posta" autocomplete="username" style="background:#fff;color:#1b1d22;width:100%;margin-bottom:8px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px">'
+   +'<input id="fbP" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password" style="background:#fff;color:#1b1d22;width:100%;margin-bottom:10px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px">'
    +'<div id="fbM" style="min-height:18px;font-size:13px;color:#d92d20;margin-bottom:8px"></div>'
    +'<button id="fbG" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0f8a63;color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">Giriş yap</button>'
-   +'<button id="fbK" style="width:100%;padding:11px;border:1px solid #9fa2a8;border-radius:10px;background:#e2e3e6;font-weight:700;font-size:14px;margin-bottom:8px">Hesap oluştur</button>'
+   +'<button id="fbK" style="color:#1b1d22;width:100%;padding:11px;border:1px solid #9fa2a8;border-radius:10px;background:#e2e3e6;font-weight:700;font-size:14px;margin-bottom:8px">Hesap oluştur</button>'
    +'<button id="fbR" style="width:100%;padding:8px;border:0;background:none;color:#0f8a63;font-weight:700;font-size:13px">Şifremi unuttum</button>'
    +'<button id="fbS" style="width:100%;padding:8px;border:0;background:none;color:#4f525a;font-size:13px">Şimdilik atla (yalnızca bu cihaz)</button></div>';
   document.body.appendChild(box);
@@ -361,7 +361,7 @@ window.trNum=function(v){
  var a2=null,a2p=null;function A2(){if(!a2){a2=firebase.initializeApp(cfg,"bagla").auth();a2p=a2.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(function(){})}return a2}
  function showLink(u){
   var gm=u.email||((u.providerData||[]).filter(function(x){return x&&x.email})[0]||{}).email||"";
-  show();var card=box.firstChild,ist='width:100%;margin-bottom:8px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px';
+  show();var card=box.firstChild,ist='background:#fff;color:#1b1d22;width:100%;margin-bottom:8px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px';
   card.innerHTML='<h2 style="margin:0 0 6px;font-size:18px">Bu Google hesabı boş</h2>'
    +'<div style="font-size:13px;color:#4f525a;margin-bottom:12px;line-height:1.45"><b>'+esc1(gm)+'</b> Google hesabında henüz veri yok. Daha önce bu Gmail ile <b>şifreli hesap</b> açtıysan programdaki şifreni yaz; verilerin bu Google hesabına bağlanır, sonra hep Google ile girersin.</div>'
    +'<input id="lkE" type="email" value="'+esc1(gm)+'" placeholder="E-posta" style="'+ist+'">'
@@ -369,7 +369,7 @@ window.trNum=function(v){
    +'<div id="lkM" style="min-height:18px;font-size:13px;color:#d92d20;margin-bottom:8px"></div>'
    +'<button id="lkB" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0f8a63;color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">1. Şifremi kontrol et</button>'
    +'<button id="lkG" style="display:none;width:100%;padding:12px;border:0;border-radius:10px;background:#0f8a63;color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">2. Google ile onayla ve bağla</button>'
-   +'<button id="lkN" style="width:100%;padding:11px;border:1px solid #9fa2a8;border-radius:10px;background:#e2e3e6;font-weight:700;font-size:14px;margin-bottom:8px">Eski hesabım yok, boş başla</button>'
+   +'<button id="lkN" style="color:#1b1d22;width:100%;padding:11px;border:1px solid #9fa2a8;border-radius:10px;background:#e2e3e6;font-weight:700;font-size:14px;margin-bottom:8px">Eski hesabım yok, boş başla</button>'
    +'<button id="lkX" style="width:100%;padding:8px;border:0;background:none;color:#4f525a;font-size:13px">Çıkış yap</button>';
   var LE=card.querySelector("#lkE"),LP=card.querySelector("#lkP"),LM=card.querySelector("#lkM"),LB=card.querySelector("#lkB"),LG=card.querySelector("#lkG"),old=null,em="",pw="";
   function msg(t,ok){LM.style.color=ok?"#0f8a63":"#d92d20";LM.textContent=t}
