@@ -1748,7 +1748,7 @@ const save=()=>{if(window.__offl){window.__offlWarn&&window.__offlWarn();return}
 function setSync(t,bad){const e=document.getElementById("sync");if(e){e.textContent=t;e.style.color=bad?"var(--rd)":"var(--mu)"}}
 async function initSync(){
  try{
-  if(!window.claude){setSync("Kayıt: bu telefonda (yerel)");return}
+  if(!window.claude){setSync("Kayıt: bu telefonda (yerel)");window.__cloudReady=1;return}
   const c=await window.claude.use("db"),u=await window.claude.use("user");
   const id=u&&await u.id();
   if(!c||!id){setSync("Senkron kapalı: db="+(c?"var":"yok")+", kullanıcı="+(id?"var":"yok"),1);return}
@@ -1757,7 +1757,7 @@ async function initSync(){
   ref.onSnapshot(snap=>{
    if(snap.exists){const j=snap.data().state;if(j&&j!==lastJson){try{S=JSON.parse(j);fix();lastJson=j;if(mig()|migP())save();editing=null;adding=false;render()}catch(e){}}}
    else if(!snap.metadata.fromCache){S=freshState();fix();try{localStorage.removeItem("yatirim-takip-v2");localStorage.removeItem("cuzdanim_lastacc")}catch(e){}lastJson="";filt=0;save();editing=null;adding=false;render()}
-   first=false;setSync("☁ Tüm cihazlarda senkron")
+   first=false;if(!snap.metadata.fromCache)window.__cloudReady=1;setSync("☁ Tüm cihazlarda senkron")
   },e=>setSync("Senkron hatası: "+((e&&e.code)||"?")+" "+((e&&e.message)||""),1));
  }catch(e){setSync("Senkron hatası: "+((e&&e.code)||"")+" "+((e&&e.message)||e),1)}
 }
@@ -4548,6 +4548,80 @@ document.addEventListener("keydown",e=>{
  if(!btn)return;
  e.preventDefault();btn.click();
 });
+})();
+</script>
+<script id="atlas-js">
+/* Atlas sesli asistanından gelen gelir/gider kaydı (Aralık 2026, aşama 3b).
+   APK: cuzdanim://ekle?tur=&tutar=&kategori=&banka=&tip=&tarih=&taksit=&id=  (yalnızca Atlas açabilir)
+   Web: ?atlas=ekle&... (bir dokunuşla onay ister). İstek PIN açılıp buluttan ilk gerçek veri gelince işlenir. */
+(function(){
+ var PK="cuzdanim_atlas_bekleyen",DK="cuzdanim_atlas_islenen",DAY=864e5;
+ function ls(k,d){try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}}
+ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function fold(s){return String(s||"").toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]+/g," ").trim()}
+ var TYPEW={kk:"kart",kart:"kart",karti:"kart",hesap:"hesap",hesabi:"hesap",banka:"hesap",bankasi:"hesap"};
+ /* "YAPI KREDİ KK" -> ["ykb"], "GARANTİ BANKASI" -> ["garanti"], "HALKBANK" -> ["halk"] */
+ function bankWords(s){var t=fold(s).split(" ").filter(Boolean),o=[];
+  for(var i=0;i<t.length;i++){var w=t[i];
+   if(w==="yapi"&&t[i+1]==="kredi"){o.push("ykb");i++;continue}
+   if(w==="kredi"&&(t[i+1]==="karti"||t[i+1]==="kart")){i++;continue}
+   if(w==="bbva")continue;
+   if(TYPEW[w])continue;
+   w=w.replace(/^(halk|vakif|is|ing|ziraat)bank(asi)?$/,"$1");
+   o.push(w)}
+  return o}
+ function hit(a,b){return a===b||(a.length>=3&&b.length>=3&&(a.indexOf(b)===0||b.indexOf(a)===0))}
+ /* Tek hesap -> id; sıfır ya da çok -> null. Borçlu (Alacaklarım) hesaplar dışarıda. */
+ function findAcc(banka,tip){var bw=bankWords(banka);if(!bw.length)return null;
+  var c=S.accs.filter(function(a){if(a.type==="Borçlu")return false;var aw=bankWords(a.name);
+   return bw.every(function(w){return aw.some(function(x){return hit(x,w)})})});
+  if(tip==="kart")c=c.filter(function(a){return a.type==="Kredi Kartı"});
+  else if(tip==="hesap")c=c.filter(function(a){return a.type!=="Kredi Kartı"});
+  return c.length===1?c[0].id:null}
+ function findCat(kind,k){var L=(S.cats&&S.cats[kind])||[],f=fold(k);if(!f)return null;
+  for(var i=0;i<L.length;i++)if(fold(L[i])===f)return L[i];
+  for(i=0;i<L.length;i++){var c=fold(L[i]);if(c.length>=3&&(f.indexOf(c)===0||c.indexOf(f)===0))return L[i]}
+  return null}
+ function cap(s){s=String(s||"").trim();return s?s.charAt(0).toLocaleUpperCase("tr")+s.slice(1):s}
+ function fromUrl(u){try{var q=new URL(u).searchParams,r={};["tur","tutar","kategori","banka","tip","tarih","taksit","id"].forEach(function(k){r[k]=q.get(k)||""});return r.id?r:null}catch(e){return null}}
+ function queue(r,web){if(!r)return;var done=ls(DK,[]);if(done.indexOf(r.id)>=0)return;var P=ls(PK,[]);
+  if(P.some(function(x){return x.id===r.id}))return;r.ts=Date.now();r.web=web?1:0;P.push(r);lsSet(PK,P);tick()}
+ function ready(){return !document.documentElement.classList.contains("kilit")&&!document.querySelector("#tour.on")&&window.__cloudReady&&!window.__offl&&typeof S==="object"&&S&&Array.isArray(S.accs)}
+ var busy=false;
+ function tick(){if(busy||!ready())return;var P=ls(PK,[]).filter(function(x){return Date.now()-x.ts<DAY});lsSet(PK,P);if(!P.length)return;
+  busy=true;var r=P[0];lsSet(PK,P.slice(1));var done=ls(DK,[]);done.push(r.id);lsSet(DK,done.slice(-50));
+  try{apply(r)}catch(e){banner("Atlas kaydı eklenemedi.",null)}busy=false;setTimeout(tick,300)}
+ function apply(r){var kind=r.tur==="gelir"?"gelir":"gider",amt=trNum(r.tutar);if(!(amt>0)){banner("Atlas'tan gelen tutar okunamadı.",null);return}
+  var cat=findCat(kind,r.kategori),desc=cat?"":cap(r.kategori),date=/^\d{4}-\d\d-\d\d$/.test(r.tarih)?r.tarih:today(),
+   n=parseInt(r.taksit,10)||1,acc=findAcc(r.banka,r.tip),said=cap((r.banka||"")+(r.tip?" "+r.tip:""));
+  if(!cat)cat="Diğer";
+  var text=fmt(amt)+" "+(kind==="gelir"?"gelir":"gider")+" · "+(desc||cat);
+  if(acc&&r.web&&!confirm("Atlas'tan gelen kayıt eklensin mi?\n"+(S.accs.find(function(a){return a.id===acc})||{}).name+" · "+text))return;
+  if(!acc){
+   openAdd(kind);
+   setTimeout(function(){try{$("fAmt").value=String(amt).replace(".",",");var fc=$("fCat");if(fc&&[].some.call(fc.options,function(o){return o.value===cat}))fc.value=cat;
+    $("fDesc").value=desc;if($("fDate"))$("fDate").value=date;if(n>1&&$("fTk"))$("fTk").value=n}catch(e){}},350);
+   banner("Atlas \""+said+"\" hesabını bulamadı. Hesabı seçip Kaydet'e bas.",null);return}
+  var o={kind:kind,acc:acc,cat:cat,amt:amt,date:date,desc:desc},before=S.nid,add;
+  if(kind==="gider"&&isK(acc)&&n>1)add=taksitUret(o,n);else add=[{id:S.nid++,kind:o.kind,acc:o.acc,cat:o.cat,amt:o.amt,date:o.date,desc:o.desc}];
+  S.tx.push.apply(S.tx,add);save();render();
+  var ids=add.map(function(t){return t.id}),an=(S.accs.find(function(a){return a.id===acc})||{}).name||"";
+  banner("Atlas'tan eklendi: "+an+" · "+text+(n>1&&add.length>1?" · "+n+" taksit":""),function(){S.tx=S.tx.filter(function(t){return ids.indexOf(t.id)<0});save();render();banner("Geri alındı.",null)})}
+ function banner(msg,undo){var b=document.getElementById("atlasBan");if(!b){b=document.createElement("div");b.id="atlasBan";
+   b.style.cssText="position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:99999;max-width:min(560px,92vw);background:#1b1d22;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;font:600 14px system-ui,sans-serif";
+   document.body.appendChild(b)}
+  b.innerHTML="";var t=document.createElement("span");t.style.flex="1";t.textContent=msg;b.appendChild(t);
+  if(undo){var u=document.createElement("button");u.type="button";u.textContent="Geri al";u.style.cssText="background:#f6c344;color:#1b1d22;border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer";u.onclick=function(){u.disabled=true;undo()};b.appendChild(u)}
+  var x=document.createElement("button");x.type="button";x.textContent="✕";x.title="Kapat";x.style.cssText="background:none;border:0;color:#fff;font-size:16px;cursor:pointer;padding:4px";x.onclick=function(){b.remove()};b.appendChild(x);
+  clearTimeout(banner.t);banner.t=setTimeout(function(){if(b.parentNode)b.remove()},undo?20000:30000)}
+ window.__atlasTest={bankWords:bankWords,findAcc:findAcc,findCat:findCat,queue:queue,fromUrl:fromUrl};
+ /* Web: ?atlas=ekle&... */
+ try{var q=new URLSearchParams(location.search);if(q.get("atlas")==="ekle"){queue(fromUrl("cuzdanim://ekle"+location.search),true);history.replaceState(null,"",location.pathname)}}catch(e){}
+ /* APK: Capacitor App eklentisi */
+ try{var App=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(App){App.addListener("appUrlOpen",function(d){if(d&&d.url&&d.url.indexOf("cuzdanim://ekle")===0)queue(fromUrl(d.url),false)});
+   App.getLaunchUrl().then(function(d){if(d&&d.url&&d.url.indexOf("cuzdanim://ekle")===0)queue(fromUrl(d.url),false)}).catch(function(){})}}catch(e){}
+ setInterval(tick,700);
 })();
 </script>
 </body></html>
