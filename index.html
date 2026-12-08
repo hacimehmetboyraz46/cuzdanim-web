@@ -346,8 +346,48 @@ window.trNum=function(v){
  }
  function hide(){if(box){box.remove();box=null}}
  var ready=false;
+ /* Google ile girilen hesap boşsa: eski şifreli hesaba bağlama paneli */
+ function gOnly(u){var p=(u.providerData||[]).map(function(x){return x.providerId});return p.indexOf("google.com")>=0&&p.indexOf("password")<0}
+ function isEmpty(u){return db.doc("data/users/"+u.uid+"/state").get().then(function(sn){if(!sn.exists)return true;try{var o=JSON.parse(sn.data().state||"{}");return !((o.tx||[]).length||(o.debts||[]).length||(o.odn||[]).length||(o.ftk||[]).length)}catch(e){return false}}).catch(function(){return false})}
+ function needLink(u){if(!gOnly(u))return Promise.resolve(false);try{if(localStorage.getItem("cuzdanim_gyeni_"+u.uid))return Promise.resolve(false)}catch(e){}return isEmpty(u)}
+ function esc1(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ var a2=null,a2p=null;function A2(){if(!a2){a2=firebase.initializeApp(cfg,"bagla").auth();a2p=a2.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(function(){})}return a2}
+ function showLink(u){
+  var gm=u.email||((u.providerData||[]).filter(function(x){return x&&x.email})[0]||{}).email||"";
+  show();var card=box.firstChild,ist='width:100%;margin-bottom:8px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px';
+  card.innerHTML='<h2 style="margin:0 0 6px;font-size:18px">Bu Google hesabı boş</h2>'
+   +'<div style="font-size:13px;color:#4f525a;margin-bottom:12px;line-height:1.45"><b>'+esc1(gm)+'</b> Google hesabında henüz veri yok. Daha önce bu Gmail ile <b>şifreli hesap</b> açtıysan programdaki şifreni yaz; verilerin bu Google hesabına bağlanır, sonra hep Google ile girersin.</div>'
+   +'<input id="lkE" type="email" value="'+esc1(gm)+'" placeholder="E-posta" style="'+ist+'">'
+   +'<input id="lkP" type="password" placeholder="Programdaki eski şifren" autocomplete="current-password" style="'+ist+'">'
+   +'<div id="lkM" style="min-height:18px;font-size:13px;color:#d92d20;margin-bottom:8px"></div>'
+   +'<button id="lkB" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0f8a63;color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">1. Şifremi kontrol et</button>'
+   +'<button id="lkG" style="display:none;width:100%;padding:12px;border:0;border-radius:10px;background:#0f8a63;color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">2. Google ile onayla ve bağla</button>'
+   +'<button id="lkN" style="width:100%;padding:11px;border:1px solid #9fa2a8;border-radius:10px;background:#e2e3e6;font-weight:700;font-size:14px;margin-bottom:8px">Eski hesabım yok, boş başla</button>'
+   +'<button id="lkX" style="width:100%;padding:8px;border:0;background:none;color:#4f525a;font-size:13px">Çıkış yap</button>';
+  var LE=card.querySelector("#lkE"),LP=card.querySelector("#lkP"),LM=card.querySelector("#lkM"),LB=card.querySelector("#lkB"),LG=card.querySelector("#lkG"),old=null,em="",pw="";
+  function msg(t,ok){LM.style.color=ok?"#0f8a63":"#d92d20";LM.textContent=t}
+  function kod(e){var c=(e&&e.code)||"";return c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found"?"E-posta veya şifre hatalı":c==="auth/too-many-requests"?"Çok fazla deneme, biraz sonra tekrar dene":c==="auth/network-request-failed"?"İnternet bağlantısı yok":c==="auth/user-mismatch"?"Google'da aynı hesabı ("+gm+") seçmelisin":c==="auth/popup-closed-by-user"?"Google penceresi kapandı, tekrar dene":c==="dolu"?"Bu Google hesabında kayıt var, hiçbir şey silinmedi":(c||"Hata")}
+  LP.addEventListener("keydown",function(e){if(e.key==="Enter")LB.click()});
+  LB.onclick=function(){em=LE.value.trim();pw=LP.value;msg("");if(!em||!pw){msg("E-posta ve şifreyi yaz");return}
+   LB.disabled=true;A2();a2p.then(function(){return a2.signInWithEmailAndPassword(em,pw)}).then(function(r){
+    if(r.user.uid===u.uid){msg("Bu zaten aynı hesap");return}
+    old=r.user;LB.style.display="none";LG.style.display="block";LE.disabled=LP.disabled=true;msg("Şifre doğru. Şimdi 2. düğmeye bas ve Google'da aynı hesabı seç.",1)
+   }).catch(function(e){msg(kod(e))}).then(function(){LB.disabled=false})};
+  LG.onclick=function(){if(!old)return;msg("");LG.disabled=true;var gc=null,lerr=null;
+   u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(r){gc=r.credential;return isEmpty(u)}).then(function(bos){
+    if(!bos)throw{code:"dolu"};msg("Bağlanıyor…",1);
+    return Promise.all([db.doc("data/users/"+u.uid+"/state").delete().catch(function(){}),db.doc("data/users/"+u.uid+"/portfolio").delete().catch(function(){})])
+     .then(function(){return u.delete()})
+     .then(function(){return old.linkWithCredential(gc).catch(function(e){lerr=e})})
+     .then(function(){return A2().signOut().catch(function(){})})
+     .then(function(){return auth.signInWithEmailAndPassword(em,pw)})
+     .then(function(){if(lerr)setTimeout(function(){alert("Şifrenle eski hesabına girildi, verilerin geldi. Google bağlanamadı ("+((lerr&&lerr.code)||"hata")+"). Daha sonra tekrar Google ile girmeyi deneyebilirsin.")},800)});
+   }).catch(function(e){msg(kod(e));LG.disabled=false})};
+  card.querySelector("#lkN").onclick=function(){if(!confirm("Bu Google hesabıyla boş bir hesap başlatılsın mı? Eski şifreli hesabın varsa verilerin orada kalır."))return;try{localStorage.setItem("cuzdanim_gyeni_"+u.uid,"1")}catch(e){}hide();res(u)};
+  card.querySelector("#lkX").onclick=function(){auth.signOut()};
+ }
  auth.onAuthStateChanged(function(u){
-  if(u){hide();res(u)}
+  if(u){needLink(u).then(function(n){if(auth.currentUser!==u)return;if(n){if(document.body)showLink(u);else document.addEventListener("DOMContentLoaded",function(){showLink(u)})}else{hide();res(u)}})}
   else{if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
  });
  window.claude={use:async function(n){
