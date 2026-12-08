@@ -315,6 +315,11 @@ window.trNum=function(v){
  try{firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore()}catch(e){return}
  var res,userP=new Promise(function(r){res=r});
  var box=null,pend=null,NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+ /* APK: yerel Google girişi (@capacitor-firebase/authentication, skipNativeAuth) -> web SDK kimliği */
+ function FA(){try{return (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication)||null}catch(e){return null}}
+ function GOK(){return !NATIVE||!!FA()}
+ function natCred(){var f=FA();if(!f)return Promise.reject({code:"yok"});return f.signInWithGoogle({skipNativeAuth:true}).then(function(r){var c=r&&r.credential;if(!c||!c.idToken)throw{code:"auth/no-token"};return firebase.auth.GoogleAuthProvider.credential(c.idToken,c.accessToken||null)})}
+ function natErr(e){var m=String((e&&(e.message||e.code))||e||"");if(/cancel|iptal|12501|16:/i.test(m))return "";if(/10:|DEVELOPER/i.test(m))return "Google girişi bu APK için Firebase'de henüz ayarlanmamış (SHA-1).";if(/network|7:/i.test(m))return "İnternet bağlantısı yok";return "Google girişi yapılamadı: "+m}
  function show(){
   if(box)return;
   box=document.createElement("div");
@@ -322,7 +327,7 @@ window.trNum=function(v){
   box.innerHTML='<div style="background:#f1f1f3;color:#1b1d22;border-radius:16px;padding:22px;width:100%;max-width:340px;box-shadow:0 10px 40px rgba(0,0,0,.4)">'
    +'<h2 style="margin:0 0 4px;font-size:19px">Cüzdanım</h2>'
    +'<div style="font-size:13px;color:#4f525a;margin-bottom:14px">Tüm cihazlarda senkron için giriş yap</div>'
-   +(NATIVE?'':'<button id="fbGo" style="width:100%;padding:12px;border:1px solid #9fa2a8;border-radius:10px;background:#fff;color:#1b1d22;font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-4px;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google ile giriş yap</button><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#4f525a;margin-bottom:10px"><span style="flex:1;height:1px;background:#c5c7cc"></span>veya e-posta ile<span style="flex:1;height:1px;background:#c5c7cc"></span></div>')
+   +(!GOK()?'':'<button id="fbGo" style="width:100%;padding:12px;border:1px solid #9fa2a8;border-radius:10px;background:#fff;color:#1b1d22;font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-4px;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google ile giriş yap</button><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#4f525a;margin-bottom:10px"><span style="flex:1;height:1px;background:#c5c7cc"></span>veya e-posta ile<span style="flex:1;height:1px;background:#c5c7cc"></span></div>')
    +'<input id="fbE" type="email" placeholder="E-posta" autocomplete="username" style="width:100%;margin-bottom:8px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px">'
    +'<input id="fbP" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password" style="width:100%;margin-bottom:10px;padding:12px;border:1px solid #9fa2a8;border-radius:10px;font-size:16px">'
    +'<div id="fbM" style="min-height:18px;font-size:13px;color:#d92d20;margin-bottom:8px"></div>'
@@ -334,7 +339,9 @@ window.trNum=function(v){
   var E=box.querySelector("#fbE"),P=box.querySelector("#fbP"),M=box.querySelector("#fbM");
   function hata(e){var c=(e&&e.code)||"";M.textContent=c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found"?"E-posta veya şifre hatalı":c==="auth/email-already-in-use"?"Bu e-posta zaten kayıtlı, Giriş yap'ı dene":c==="auth/weak-password"?"Şifre en az 6 karakter olmalı":c==="auth/invalid-email"?"E-posta geçersiz":c==="auth/network-request-failed"?"İnternet bağlantısı yok":c==="auth/operation-not-allowed"?"Firebase'de E-posta/Şifre girişi açık değil":(c||"Hata")}
   box.querySelector("#fbG").onclick=function(){M.style.color="#d92d20";M.textContent="";auth.signInWithEmailAndPassword(E.value.trim(),P.value).then(function(uc){if(pend&&uc&&uc.user){var c=pend;pend=null;return uc.user.linkWithCredential(c).catch(function(){})}}).catch(hata)};
-  var go=box.querySelector("#fbGo");if(go)go.onclick=function(){M.style.color="#d92d20";M.textContent="";var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});auth.languageCode="tr";
+  var go=box.querySelector("#fbGo");if(go)go.onclick=function(){M.style.color="#d92d20";M.textContent="";
+   if(NATIVE){go.disabled=true;natCred().then(function(c){return auth.signInWithCredential(c)}).catch(function(e){if(e&&/^auth\//.test(e.code||""))hata(e);else M.textContent=natErr(e)}).then(function(){go.disabled=false});return}
+   var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});auth.languageCode="tr";
    auth.signInWithPopup(pr).catch(function(e){var c=(e&&e.code)||"";
     if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment")return auth.signInWithRedirect(pr).catch(hata);
     if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;
@@ -374,7 +381,7 @@ window.trNum=function(v){
     old=r.user;LB.style.display="none";LG.style.display="block";LE.disabled=LP.disabled=true;msg("Şifre doğru. Şimdi 2. düğmeye bas ve Google'da aynı hesabı seç.",1)
    }).catch(function(e){msg(kod(e))}).then(function(){LB.disabled=false})};
   LG.onclick=function(){if(!old)return;msg("");LG.disabled=true;var gc=null,lerr=null;
-   u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(r){gc=r.credential;return isEmpty(u)}).then(function(bos){
+   (NATIVE?natCred().then(function(c){return u.reauthenticateWithCredential(c).then(function(){return{credential:c}})}):u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider())).then(function(r){gc=r.credential;return isEmpty(u)}).then(function(bos){
     if(!bos)throw{code:"dolu"};msg("Bağlanıyor…",1);
     return Promise.all([db.doc("data/users/"+u.uid+"/state").delete().catch(function(){}),db.doc("data/users/"+u.uid+"/portfolio").delete().catch(function(){})])
      .then(function(){return u.delete()})
@@ -382,7 +389,7 @@ window.trNum=function(v){
      .then(function(){return A2().signOut().catch(function(){})})
      .then(function(){return auth.signInWithEmailAndPassword(em,pw)})
      .then(function(){if(lerr)setTimeout(function(){alert("Şifrenle eski hesabına girildi, verilerin geldi. Google bağlanamadı ("+((lerr&&lerr.code)||"hata")+"). Daha sonra tekrar Google ile girmeyi deneyebilirsin.")},800)});
-   }).catch(function(e){msg(kod(e));LG.disabled=false})};
+   }).catch(function(e){msg(NATIVE&&!/^auth\//.test((e&&e.code)||"")&&e&&e.code!=="dolu"?(natErr(e)||"Google onayı iptal edildi"):kod(e));LG.disabled=false})};
   card.querySelector("#lkN").onclick=function(){if(!confirm("Bu Google hesabıyla boş bir hesap başlatılsın mı? Eski şifreli hesabın varsa verilerin orada kalır."))return;try{localStorage.setItem("cuzdanim_gyeni_"+u.uid,"1")}catch(e){}hide();res(u)};
   card.querySelector("#lkX").onclick=function(){auth.signOut()};
  }
@@ -395,7 +402,7 @@ window.trNum=function(v){
   if(n==="db")return {doc:function(p){return db.doc(p)}};
   return {id:async function(){return u.uid}};
  }};
- window.cuzdanimCikis=function(){var u=auth.currentUser;if(!confirm(u?"Çıkış yapılsın mı? Verilerin hesabında güvende, tekrar girişte geri gelir.":"Giriş ekranı açılsın mı?"))return;auth.signOut().then(function(){if(u){["cuzdanim","yatirim-takip-v2","yatirim-takip-v1","cuzdanim_lastacc","cuzdanim_cc","cuzdanim_undo","cuzdanim_pin","cuzdanim_bio"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}location.reload()})};
+ window.cuzdanimCikis=function(){var u=auth.currentUser;try{var f=FA();if(f&&u)f.signOut().catch(function(){})}catch(e){}if(!confirm(u?"Çıkış yapılsın mı? Verilerin hesabında güvende, tekrar girişte geri gelir.":"Giriş ekranı açılsın mı?"))return;auth.signOut().then(function(){if(u){["cuzdanim","yatirim-takip-v2","yatirim-takip-v1","cuzdanim_lastacc","cuzdanim_cc","cuzdanim_undo","cuzdanim_pin","cuzdanim_bio"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}location.reload()})};
 })();
 </script>
 <script>
