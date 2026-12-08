@@ -268,6 +268,7 @@ body.wide .kbar{position:static;flex-direction:row;width:auto;margin:0 0 14px}
  html body .pgs .pgx::before{content:attr(data-i);font-size:19px;line-height:1}
  html body .pgs .pgx::after{content:attr(data-s);font-size:10px;font-weight:700;line-height:1.1}
  html body .pgs .pgb::after,html body .pgs .pgx::after{font-size:9.5px}
+ html body .pgs .pgb::after,html body .pgs .pgx::after{text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
  #pkb.inhd{position:static!important;width:42px!important;height:34px!important;border-radius:8px!important;margin-left:6px;font-size:16px;box-shadow:none;flex:none;padding:0;line-height:1}
 }
 </style><style>
@@ -3487,6 +3488,7 @@ html.t-panel .bdv{letter-spacing:-.4px;color:#ff7b8a}
 html.t-panel .bdg div{background:#22212c!important;border:1px solid #2a2934!important;border-radius:14px}
 html.t-panel .bdg b{color:#fff}
 html.t-panel .bdg span{color:#8f8da3}
+html.t-gece .bdg div,html.t-cam .bdg div{background:var(--in)}html.t-gece .bdg b,html.t-cam .bdg b{color:var(--tx)}html.t-gece .debt.on span{color:#ff9a90}#sbd b{white-space:nowrap}
 html.t-panel .apav{background:#2b2849!important;color:#c9b8ff!important}
 html.t-panel .bfm{background:#1b1a24;border:1px dashed #3a3947;border-radius:22px}
 html.t-panel .bsec{border-radius:999px;letter-spacing:.5px;text-transform:none;font-size:14px;padding:10px 18px}
@@ -3674,7 +3676,7 @@ function open(){if(!root)build();root.classList.add("on");show(0)}
 function close(){try{localStorage.setItem(K,"1")}catch(e){}if(root)root.classList.remove("on")}
 document.addEventListener("keydown",e=>{if(!root||!root.classList.contains("on"))return;if(e.key==="ArrowRight")show(n+1);else if(e.key==="ArrowLeft")show(n-1);else if(e.key==="Escape")close()});
 window.cuzdanimTur=open;
-const cb=g("cikisBtn");if(cb){const b=document.createElement("button");b.id="tourBtn";b.textContent="❔";b.title="Tanıtım turu";b.style.cssText="margin-left:8px;padding:6px 10px;border:1px solid #9fa2a8;border-radius:8px;background:#e2e3e6;color:#1b1d22;font-size:13px;font-weight:700;cursor:pointer;order:3;flex:none";b.onclick=open;cb.insertAdjacentElement("beforebegin",b)}
+const cb=g("cikisBtn");if(cb){const b=document.createElement("button");b.id="tourBtn";b.textContent="?";b.title="Tanıtım turu";b.style.cssText="margin-left:8px;padding:6px 10px;border:1px solid #9fa2a8;border-radius:8px;background:#e2e3e6;color:#1b1d22;font-size:16px;line-height:1;min-width:34px;font-weight:700;cursor:pointer;order:3;flex:none";b.onclick=open;cb.insertAdjacentElement("beforebegin",b)}
 let seen=false;try{seen=!!localStorage.getItem(K)}catch(e){}
 if(!seen){const t=setInterval(()=>{if(!document.documentElement.classList.contains("kilit")){clearInterval(t);open()}},700)}
 })();
