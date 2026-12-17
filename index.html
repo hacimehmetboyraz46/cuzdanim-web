@@ -291,7 +291,41 @@ body.wide .kbar{position:static;flex-direction:row;width:auto;margin:0 0 14px}
 <style>#topBtn{position:fixed;right:14px;bottom:76px;z-index:9997;width:44px;height:44px;border-radius:50%;border:1px solid #9fa2a8;background:#f1f1f3;color:#1f2937;font-size:22px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}html.kilit #topBtn{display:none!important}</style>
 </head><body>
 <style>html.kilit .w{visibility:hidden}#pk{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(160deg,#c6c8cc,#8c8f95);color:#1b1d22;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}html.kilit #pk{display:flex}#pk h2{margin:0;font-size:20px}#pk p{margin:0;font-size:14px;color:#4f525a;min-height:18px;text-align:center}#pk .d{display:flex;gap:12px}#pk .d i{width:14px;height:14px;border-radius:50%;border:2px solid #4f525a}#pk .d i.o{background:#0f8a63;border-color:#0f8a63}#pk .g{display:grid;grid-template-columns:repeat(3,72px);gap:12px}#pk .g button{height:72px;border-radius:50%;border:1px solid #9fa2a8;background:#f1f1f3;color:#1b1d22;font-size:26px;font-family:inherit}#pk .g button:active{background:#d3d5d9}#pk .g button:disabled{visibility:hidden}#pkb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9998;width:44px;height:44px;border-radius:50%;border:1px solid #9fa2a8;background:#f1f1f3;font-size:20px}html.kilit #pkb{display:none}</style>
-<div id="pk"><h2 id="pkt"></h2><p id="pkm"></p><div class="d" id="pkd"></div><div class="g" id="pkg"></div></div>
+<style id="pin-yeni">
+/* PIN ekranı: tema renklerine uyar */
+#pk{--pb:radial-gradient(130% 75% at 50% 0%,#1d3c86 0%,#0a1a45 48%,#050d26 100%);--pf:#fff;--pm:rgba(214,225,255,.72);--pk:rgba(255,255,255,.075);--pkb:rgba(255,255,255,.13);--pks:none;--pe:#ff7b8a;--pa:#f5b301;
+ background:var(--pb)!important;color:var(--pf)!important;gap:0!important;justify-content:center;-webkit-user-select:none;user-select:none}
+#pk .pk-logo{width:76px;height:76px;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);margin-bottom:18px}
+#pk .pk-sel{font-size:14px;font-weight:600;color:var(--pm);margin-bottom:4px;min-height:18px}
+#pk h2{font-size:22px!important;font-weight:800;letter-spacing:-.2px;color:var(--pf)}
+#pk p{color:var(--pe)!important;font-size:13.5px!important;font-weight:700;margin:8px 0 2px!important}
+#pk .d{gap:16px!important;margin:10px 0 34px;height:14px;align-items:center}
+#pk .d i{width:13px!important;height:13px!important;border:1.6px solid var(--pm)!important;background:transparent;transition:background .12s,border-color .12s,transform .12s}
+#pk .d i.o{background:var(--pa)!important;border-color:var(--pa)!important;transform:scale(1.12)}
+#pk .d.hata{animation:pkSars .42s ease}#pk .d.hata i{border-color:var(--pe)!important}
+@keyframes pkSars{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#pk .g{grid-template-columns:repeat(3,76px)!important;gap:16px 26px!important}
+#pk .g button{height:76px!important;width:76px;border-radius:50%;border:1px solid var(--pkb)!important;background:var(--pk)!important;color:var(--pf)!important;box-shadow:var(--pks);font-size:29px!important;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s,filter .08s;display:flex;align-items:center;justify-content:center;padding:0}
+#pk .g button:active{transform:scale(.93);filter:brightness(1.35)}
+#pk .g button[data-k="x"]{background:transparent!important;border-color:transparent!important;box-shadow:none}
+#pk .g button svg{width:28px;height:28px;pointer-events:none}
+#pk #pkBio{margin-top:26px;border-radius:999px;padding:12px 22px;background:var(--pk);border:1px solid var(--pkb);color:var(--pf);box-shadow:var(--pks)}
+@media(max-height:640px){#pk .pk-logo{width:58px;height:58px;border-radius:17px;margin-bottom:10px}#pk .d{margin-bottom:20px}#pk .g{grid-template-columns:repeat(3,68px)!important;gap:12px 22px!important}#pk .g button{height:68px!important;width:68px}}
+html.t-neon #pk{--pb:radial-gradient(120% 70% at 50% 0%,#3b1a7a 0%,#161033 45%,#0d0f14 100%);--pa:#a78bfa;--pm:rgba(220,210,255,.7)}
+html.t-cam #pk{--pb:radial-gradient(120% 75% at 20% 0%,#7c3aed 0%,#3b1f8f 45%,#160b3a 100%);--pa:#22d3ee;--pk:rgba(255,255,255,.12);--pkb:rgba(255,255,255,.22)}
+html.t-gece #pk{--pb:radial-gradient(120% 70% at 50% 0%,#1b2140 0%,#0d1020 60%);--pa:#5ee0b0}
+html.t-panel #pk{--pb:radial-gradient(120% 70% at 50% 0%,#2b2849 0%,#16151e 50%,#0f0e15 100%);--pa:#8b7cf6}
+html.t-patron #pk{--pb:radial-gradient(130% 75% at 50% 0%,#1e4bb8 0%,#0b2150 50%,#081533 100%);--pa:#5b8cff}
+html.t-aydinlik #pk{--pb:linear-gradient(170deg,#ffffff 0%,#e4eaf6 100%);--pf:#14171f;--pm:#5b6270;--pk:#fff;--pkb:rgba(15,23,42,.07);--pks:0 2px 10px rgba(15,23,42,.07);--pe:#d92d20;--pa:#0b2150}
+html.t-okyanus #pk{--pb:linear-gradient(170deg,#ffffff 0%,#cdeee5 100%);--pf:#14171f;--pm:#5b6270;--pk:#fff;--pkb:rgba(15,23,42,.07);--pks:0 2px 10px rgba(15,23,42,.07);--pe:#d92d20;--pa:#0b7a6a}
+html.t-gul #pk{--pb:linear-gradient(170deg,#ffffff 0%,#fbdbe6 100%);--pf:#14171f;--pm:#5b6270;--pk:#fff;--pkb:rgba(15,23,42,.07);--pks:0 2px 10px rgba(15,23,42,.07);--pe:#d92d20;--pa:#c2456b}
+html.t-altin #pk{--pb:linear-gradient(170deg,#ffffff 0%,#f5e8c0 100%);--pf:#14171f;--pm:#5b6270;--pk:#fff;--pkb:rgba(15,23,42,.07);--pks:0 2px 10px rgba(15,23,42,.07);--pe:#d92d20;--pa:#a77a12}
+html.t-lavanta #pk{--pb:linear-gradient(170deg,#ffffff 0%,#e3d9f7 100%);--pf:#14171f;--pm:#5b6270;--pk:#fff;--pkb:rgba(15,23,42,.07);--pks:0 2px 10px rgba(15,23,42,.07);--pe:#d92d20;--pa:#7048c4}
+html.t-kiremit #pk{--pb:linear-gradient(170deg,#ffffff 0%,#f4dcca 100%);--pf:#14171f;--pm:#5b6270;--pk:#fff;--pkb:rgba(15,23,42,.07);--pks:0 2px 10px rgba(15,23,42,.07);--pe:#d92d20;--pa:#b5502a}
+html.t-aydinlik #pk .pk-logo,html.t-okyanus #pk .pk-logo,html.t-gul #pk .pk-logo,html.t-altin #pk .pk-logo,html.t-lavanta #pk .pk-logo,html.t-kiremit #pk .pk-logo{box-shadow:0 12px 28px rgba(11,33,80,.22)}
+html.t-aydinlik #pk .g button:active,html.t-okyanus #pk .g button:active,html.t-gul #pk .g button:active,html.t-altin #pk .g button:active,html.t-lavanta #pk .g button:active,html.t-kiremit #pk .g button:active{filter:brightness(.93)}
+</style>
+<div id="pk"><img class="pk-logo" alt="" src="data:image/webp;base64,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"><div class="pk-sel" id="pks"></div><h2 id="pkt"></h2><p id="pkm"></p><div class="d" id="pkd"></div><div class="g" id="pkg"></div></div>
 <button id="pkb" type="button" aria-label="Kilitle">🔒</button>
 <script>
 /* Tutar ayrıştırıcı: "3.000,50", "3000,50", "3000.50", "1.500", "1,234.56", "₺ 1.200" hepsini doğru okur */
@@ -1669,20 +1703,23 @@ async function hs(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEn
 function draw(m){
   $("pkt").textContent=mode==="gir"?"PIN girin":mode==="yeni"?"6 haneli PIN belirleyin":"PIN'i tekrar girin";
   $("pkd").innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<buf.length?"o":"")+'"></i>').join("");
+  const sl=$("pks");if(sl){const h=new Date().getHours();sl.textContent=mode==="gir"?(h>=5&&h<11?"Günaydın":h>=11&&h<17?"İyi günler":h>=17&&h<22?"İyi akşamlar":"İyi geceler"):"Cüzdanım'ı koru"}
   if(m!==undefined)$("pkm").textContent=m;
 }
 function open_(){buf="";fails=0;H.classList.remove("kilit")}
+function sars(){const d=$("pkd");if(!d)return;d.classList.remove("hata");void d.offsetWidth;d.classList.add("hata");try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}}
 async function done(){
   const h=await hs(buf);
   if(mode==="yeni"){first=h;mode="tekrar";buf="";draw("");return}
   if(mode==="tekrar"){
     if(h===first){st=h;try{localStorage.setItem(K,h)}catch(e){}open_()}
-    else{mode="yeni";first="";buf="";draw("PIN'ler eşleşmedi, tekrar deneyin")}
+    else{mode="yeni";first="";buf="";draw("PIN'ler eşleşmedi, tekrar deneyin");sars()}
     return}
   if(h===st){open_();return}
   fails++;buf="";
   if(fails>=5){until=Date.now()+30000;fails=0;draw("Çok fazla deneme. 30 sn bekleyin")}
   else draw("Yanlış PIN ("+fails+"/5)");
+  sars();
 }
 function key(k){
   if(Date.now()<until){$("pkm").textContent="Lütfen biraz bekleyin";return}
@@ -1690,8 +1727,8 @@ function key(k){
   draw(buf.length?"":undefined);
   if(buf.length===6)done();
 }
-$("pkg").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button" data-k="'+n+'">'+n+'</button>').join("")+'<button disabled></button><button type="button" data-k="0">0</button><button type="button" data-k="x">⌫</button>';
-$("pkg").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k!==undefined)key(k)};
+$("pkg").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button" data-k="'+n+'">'+n+'</button>').join("")+'<button disabled></button><button type="button" data-k="0">0</button><button type="button" data-k="x" aria-label="Sil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10.5A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>';
+$("pkg").onclick=e=>{const b=e.target.closest&&e.target.closest("[data-k]");if(b)key(b.dataset.k)};
 document.addEventListener("keydown",e=>{if(!H.classList.contains("kilit"))return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("x")});
 function lock(){if(!st)return;mode="gir";buf="";first="";draw("");H.classList.add("kilit")}
 $("pkb").onclick=lock;
