@@ -4692,4 +4692,63 @@ document.addEventListener("keydown",e=>{
  setInterval(tick,700);
 })();
 </script>
+<style id="guncel-css">
+#gncl{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:21px;background:rgba(3,10,30,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:gnIn .25s ease}
+@keyframes gnIn{from{opacity:0}to{opacity:1}}
+#gncl .gk{width:100%;max-width:400px;max-height:85vh;display:flex;flex-direction:column;border-radius:21px;overflow:hidden;color:#eef2ff;background:linear-gradient(160deg,#0f2a63 0%,#071330 62%);border:1px solid rgba(255,255,255,.14);box-shadow:0 21px 55px rgba(0,0,0,.5);font-family:inherit}
+#gncl .gb{padding:26px 21px 13px;display:flex;gap:13px;align-items:center}
+#gncl .gi{width:55px;height:55px;flex:0 0 55px;border-radius:15px;background:url(https://hacimehmetboyraz46.github.io/cuzdanim-web/icon-192.png) center/cover,#04153b;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 21px rgba(245,179,1,.18)}
+#gncl h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.2px}
+#gncl .gs{margin-top:3px;font-size:13px;opacity:.72}
+#gncl .gs b{color:#f5c84b;font-weight:800}
+#gncl .gt{margin:0 21px;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9fb4e6}
+#gncl ul{margin:8px 0 0;padding:0 21px 8px 21px;list-style:none;overflow:auto;flex:1}
+#gncl li{position:relative;padding:8px 0 8px 21px;font-size:14.5px;line-height:1.45;border-bottom:1px solid rgba(255,255,255,.07)}
+#gncl li:last-child{border-bottom:0}
+#gncl li:before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:50%;background:#f5b301;box-shadow:0 0 8px rgba(245,179,1,.6)}
+#gncl .gf{display:flex;gap:10px;padding:13px 21px 21px}
+#gncl button{flex:1;min-height:50px;border-radius:13px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+#gncl .gl{background:rgba(255,255,255,.08);color:#dbe4ff;border:1px solid rgba(255,255,255,.16)}
+#gncl .gu{flex:1.618;border:0;color:#1a1200;background:linear-gradient(180deg,#ffd45c,#f5b301);box-shadow:0 8px 21px rgba(245,179,1,.32)}
+#gncl .gn{padding:0 21px 13px;font-size:12px;opacity:.6;line-height:1.4}
+</style>
+<script id="guncel-js">
+/* Yeni APK surumu uyarisi (yalniz APK'da). Surum numarasini derleme (apk.yml) yazar. */
+(function(){
+  var SURUM="__APK_SURUM__";
+  var RELEASE="https://api.github.com/repos/hacimehmetboyraz46/cuzdanim-web/releases/latest";
+  var sonra=false,sonKontrol=0,acik=false;
+  window.cuzdanimSurum=/^\d+$/.test(SURUM)?+SURUM:0;
+  function yerel(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}catch(e){return false}}
+  function e(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function maddeler(body){
+    var l=String(body||"").replace(/<!--[\s\S]*?-->/g,"").split(/\r?\n/).map(function(x){return x.replace(/^\s*[-*•]\s*/,"").trim()}).filter(Boolean);
+    return l.length?l.slice(0,12):["Hata düzeltmeleri ve iyileştirmeler"];
+  }
+  function goster(no,body,url){
+    if(acik||sonra)return;acik=true;
+    var d=document.createElement("div");d.id="gncl";
+    d.innerHTML='<div class="gk" role="dialog" aria-modal="true" aria-labelledby="gnB"><div class="gb"><div class="gi"></div><div><h3 id="gnB">Yeni sürüm geldi</h3><div class="gs"><b>v'+no+'</b> · şu anki: v'+window.cuzdanimSurum+'</div></div></div>'+
+      '<div class="gt">Neler değişti</div><ul>'+maddeler(body).map(function(m){return"<li>"+e(m)+"</li>"}).join("")+'</ul>'+
+      '<div class="gf"><button class="gl" type="button">Sonra</button><button class="gu" type="button">Güncelle</button></div>'+
+      '<div class="gn">Güncelle\'ye basınca dosya iner; inen dosyaya dokunup <b>Yükle</b> deyin. Verileriniz silinmez.</div></div>';
+    d.querySelector(".gl").onclick=function(){sonra=true;acik=false;d.remove()};
+    d.querySelector(".gu").onclick=function(){location.href=url};
+    document.body.appendChild(d);
+  }
+  function kontrol(){
+    if(!yerel()||!window.cuzdanimSurum||sonra||acik)return;
+    var t=Date.now();if(t-sonKontrol<6*36e5)return;sonKontrol=t;
+    fetch(RELEASE,{cache:"no-store",headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.tag_name)return;var no=+(String(j.tag_name).replace(/^v/,""));
+      if(!(no>window.cuzdanimSurum))return;
+      var a=(j.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];
+      goster(no,j.body,a?a.browser_download_url:j.html_url);
+    }).catch(function(){sonKontrol=0});
+  }
+  window.cuzdanimGuncelKontrol=function(){sonKontrol=0;kontrol()};
+  setTimeout(kontrol,4000);
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kontrol()});
+})();
+</script>
 </body></html>
