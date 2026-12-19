@@ -260,6 +260,7 @@ body.wide .kbar{position:static;flex-direction:row;width:auto;margin:0 0 14px}
  #asBtn{left:auto!important;right:12px!important;bottom:calc(198px + env(safe-area-inset-bottom))!important;width:48px;height:48px;font-size:22px}
  #fabS{right:70px;bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+.o-tasi{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--ac,#0f8a63);background:var(--pl2)}.o-tasi span{font-size:13px;color:var(--mu);line-height:1.4}.o-tasi div{display:flex;gap:8px;flex-wrap:wrap}.o-tasi.al{border-style:solid}
 </style><style id="ui11">
 .pgs .pgx{display:none}
 @media(max-width:700px){
@@ -2497,16 +2498,31 @@ function oList(){const q=oKey(window._oQ||""),G={};(S.odn||[]).forEach(r=>{const
  const isDn=g=>g.B.every(b=>Math.abs(b.df)<0.005),first=g=>g.L[g.L.length-1].y,dn=P.filter(isDn),od=P.filter(g=>!isDn(g)&&first(g)==="a"),al=P.filter(g=>!isDn(g)&&first(g)==="g");
  const sec=(t,sub,L,c)=>`<div class="o-sec ${c}"><div class="o-sh"><b>${t}</b><small>${sub}</small><em>${L.length} kişi</em></div>${L.length?L.map(oCard).join(""):`<div class="empty" style="padding:14px">Kimse yok.</div>`}</div>`;
  return `<div class="o-two">${sec("Ödüncü Olanlar","Bana getirenler · sıra bende",od,"od")}${sec("Alacağım Olanlar","Benim götürdüklerim · sıra onlarda",al,"al")}</div>${dn.length?sec("Denk Olanlar","Karşılıklı ödeşilmiş",dn,"dn"):""}`}
+const OTK="cuzdanim_odn_tasi";
+function oBen(){try{const u=firebase.auth().currentUser;return u?{id:u.uid,ad:u.email||((u.providerData||[]).find(x=>x&&x.email)||{}).email||"diğer hesap"}:null}catch(e){return null}}
+function oTasiAl(){try{const o=JSON.parse(localStorage.getItem(OTK)||"null");return o&&Array.isArray(o.L)&&o.L.length?o:null}catch(e){return null}}
+function oTasiKart(){const o=oTasiAl();if(!o)return"";const b=oBen(),ayni=b&&b.id===o.id;
+ return ayni?`<div class="o-tasi"><b>⇄ Aktarım hazır: ${o.L.length} kayıt</b><span>Şimdi <b>Çıkış</b>'a bas ve diğer hesabınla gir. Ödünç sayfasında bu kayıtları ekleme düğmesi çıkacak.</span><div><button class="sm" data-o="tasiIptal">İptal et</button></div></div>`
+ :`<div class="o-tasi al"><b>⇄ ${esc(o.ad)} hesabından ${o.L.length} ödünç kaydı bekliyor</b><span>Bu hesaba eklensin mi? Aynı kayıt zaten varsa ikinci kez eklenmez.</span><div><button class="sm" data-o="tasiEkle">Bu hesaba ekle</button><button class="sm" data-o="tasiIptal">Vazgeç</button></div></div>`}
 function renderO(){const root=$("pgO");if(!root)return;const D=S.odn||[];
  const sum=oBal(D).map(b=>`<div class="o-s"><span>${OC.find(x=>x[0]===b.c)[1]}</span><div><small>Götürdüğüm</small><b class="o-up">${oAmt(b.c,b.ver)}</b></div><div><small>Bana gelen</small><b class="o-dn">${oAmt(b.c,b.al)}</b></div><div><small>Fark</small><b>${oSg(b.c,b.df)}</b></div></div>`).join("");
  const ed=typeof window._oForm==="number"?D.find(r=>r.id===window._oForm):null,fo=window._oForm!=null&&window._oForm!==false,y=window._oYon||(ed?ed.y:"");
  const names=[...new Set(D.map(r=>r.n))];
  const form=fo?`<div class="tpf o-f"><input id="oN" list="oNL" placeholder="İsim (örn. Ahmet Yılmaz)" value="${esc(ed?ed.n:(window._oPre||""))}"><datalist id="oNL">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist><input id="oT" placeholder="Ne için? (örn. Düğün, Ev hediyesi, Ödünç)" value="${esc(ed?ed.t||"":"")}"><select id="oC">${OC.map(x=>`<option value="${x[0]}"${(ed?ed.c:"TL")===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select><input id="oM" inputmode="decimal" placeholder="Miktar (örn. 1 veya 5.000)" value="${ed?String(ed.m).replace(".",","):""}"><div class="o-yn"><button type="button" class="${y==="g"?"on up":""}" data-o="yon" data-y="g">⬆ Ben götürdüm</button><button type="button" class="${y==="a"?"on dn":""}" data-o="yon" data-y="a">⬇ Bana getirdi</button></div><label>Tarih<input id="oD" type="date" value="${ed?ed.d:todayS()}"></label><input id="oNo" placeholder="Not (isteğe bağlı)" value="${esc(ed?ed.no||"":"")}"><button class="tpb" data-o="save">${ed?"Güncelle":"Kaydet"}</button><button class="tpb" data-o="cancel">Vazgeç</button></div>`:"";
- root.innerHTML=`<div class="card"><div class="bt" style="flex-wrap:wrap;gap:8px"><h2>Ödünç ve Alacaklarım</h2><div style="margin-left:auto;margin-right:10px;white-space:nowrap;color:var(--mu);font-weight:700">${new Set(D.map(r=>oKey(r.n))).size} kişi · ${D.length} kayıt</div><button class="sm" data-o="add">${fo?"Kapat":"＋ Kayıt Ekle"}</button></div>${form}${sum?`<div class="o-ss">${sum}</div>`:""}<input id="oQ" class="o-q" placeholder="🔍 Kişi veya not ara" value="${esc(window._oQ||"")}"><div id="oList">${oList()}</div></div>`}
+ root.innerHTML=`<div class="card"><div class="bt" style="flex-wrap:wrap;gap:8px"><h2>Ödünç ve Alacaklarım</h2><div style="margin-left:auto;margin-right:10px;white-space:nowrap;color:var(--mu);font-weight:700">${new Set(D.map(r=>oKey(r.n))).size} kişi · ${D.length} kayıt</div>${D.length?`<button class="sm" data-o="tasi" title="Ödünç kayıtlarını başka hesaba aktar">⇄ Başka hesaba aktar</button>`:""}<button class="sm" data-o="add">${fo?"Kapat":"＋ Kayıt Ekle"}</button></div>${oTasiKart()}${form}${sum?`<div class="o-ss">${sum}</div>`:""}<input id="oQ" class="o-q" placeholder="🔍 Kişi veya not ara" value="${esc(window._oQ||"")}"><div id="oList">${oList()}</div></div>`}
 document.addEventListener("input",e=>{if(e.target.id==="oQ"){window._oQ=e.target.value;const l=$("oList");if(l)l.innerHTML=oList()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;const k=b.dataset.o;
  const F=["oN","oT","oC","oM","oD","oNo"],keep=()=>F.map(id=>{const x=$(id);return x?x.value:""});
  if(k==="add"){const open=window._oForm!=null&&window._oForm!==false;if(open&&!b.dataset.n){window._oForm=null}else{window._oForm="new";window._oPre=b.dataset.n||"";window._oYon=null;setTimeout(()=>{const f=$("oN");if(f){f.scrollIntoView({block:"center"});(b.dataset.n?$("oM"):f).focus()}},30)}renderO();return}
+ if(k==="tasi"){const D=S.odn||[],b=oBen();if(!D.length)return;if(!b){window.appMsg("Önce hesabına giriş yapmalısın");return}
+  if(!confirm(D.length+" ödünç kaydı başka hesaba aktarılmak üzere hazırlansın mı?\n\nSonra Çıkış'a basıp diğer hesabınla gir; Ödünç sayfasında \"Bu hesaba ekle\" düğmesi çıkacak.\n\nBu hesaptaki kayıtlar silinmez."))return;
+  try{localStorage.setItem(OTK,JSON.stringify({id:b.id,ad:b.ad,t:Date.now(),L:D.map(r=>({n:r.n,t:r.t||"",c:r.c,m:r.m,y:r.y,d:r.d||"",no:r.no||""}))}))}catch(e){window.appMsg("Hazırlanamadı: telefonda yer kalmamış olabilir");return}
+  window.appMsg("Hazır. Şimdi Çıkış yap ve diğer hesabınla gir.");renderO();return}
+ if(k==="tasiIptal"){if(!confirm("Hazırlanan aktarım iptal edilsin mi? (Hiçbir hesaptaki kayıt silinmez)"))return;try{localStorage.removeItem(OTK)}catch(e){}renderO();return}
+ if(k==="tasiEkle"){const o=oTasiAl();if(!o)return;if(window.__offl){window.appMsg("İnternet yokken eklenemez. İnternet gelince tekrar bas.");return}if(!window.__cloudReady){window.appMsg("Veriler yükleniyor, birkaç saniye sonra tekrar bas");return}if(!S.odn)S.odn=[];
+  const ks=r=>[oKey(r.n),r.t||"",r.c,+r.m,r.y,r.d||""].join("|"),V=new Set(S.odn.map(ks));let n=0,a=0;
+  o.L.forEach(r=>{if(V.has(ks(r))){a++;return}V.add(ks(r));S.odn.push({id:S.nid++,n:r.n,t:r.t,c:r.c,m:r.m,y:r.y,d:r.d,no:r.no});n++});
+  save();try{localStorage.removeItem(OTK)}catch(e){}renderO();window.appMsg(n+" kayıt bu hesaba eklendi"+(a?" ("+a+" kayıt zaten vardı)":""));return}
  if(k==="cancel"){window._oForm=null;window._oYon=null;renderO();return}
  if(k==="yon"){const v=keep();window._oYon=b.dataset.y;renderO();F.forEach((id,i)=>{const x=$(id);if(x)x.value=v[i]});return}
  if(k==="edit"){window._oForm=+b.dataset.i;window._oYon=null;renderO();const f=$("oN");if(f)f.scrollIntoView({block:"center"});return}
