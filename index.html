@@ -4922,6 +4922,14 @@ document.addEventListener("keydown",e=>{
  setInterval(tick,700);
 })();
 </script>
+<style id="pp-halka">
+/* Ödeme tablosu: ödenmemiş ✓ halkası her temada görünsün */
+.pt td:not(.pdc) .pp{background:transparent!important;border:1.5px solid var(--mu)!important;opacity:.8}
+.pt td:not(.pdc) .pp:hover{opacity:1}
+/* Koyu temalarda ödenmiş hücre: koyu yeşil zemin, açık yazı */
+html.t-neon .pt td.pdc,html.t-lacivert .pt td.pdc,html.t-gece .pt td.pdc,html.t-cam .pt td.pdc{background:rgba(34,197,94,.22)!important}
+html.t-neon .pt td.pdc .pi,html.t-lacivert .pt td.pdc .pi,html.t-gece .pt td.pdc .pi,html.t-cam .pt td.pdc .pi{color:#eafff1!important}
+</style>
 <style id="alt-bant">
 /* Alt bant: renkli kare simgeler (tüm temalar) */
 @media(max-width:700px){
