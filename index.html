@@ -441,7 +441,7 @@ window.trNum=function(v){
   if(n==="db")return {doc:function(p){return db.doc(p)}};
   return {id:async function(){return u.uid}};
  }};
- window.cuzdanimCikis=function(){var u=auth.currentUser;try{var f=FA();if(f&&u)f.signOut().catch(function(){})}catch(e){}if(!confirm(u?"Çıkış yapılsın mı? Verilerin hesabında güvende, tekrar girişte geri gelir.":"Giriş ekranı açılsın mı?"))return;auth.signOut().then(function(){if(u){["cuzdanim","yatirim-takip-v2","yatirim-takip-v1","cuzdanim_lastacc","cuzdanim_cc","cuzdanim_undo","cuzdanim_pin","cuzdanim_bio"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}location.reload()})};
+ window.cuzdanimCikis=function(){var u=auth.currentUser;try{var f=FA();if(f&&u)f.signOut().catch(function(){})}catch(e){}if(!confirm(u?"Çıkış yapılsın mı? Verilerin hesabında güvende, tekrar girişte geri gelir.":"Giriş ekranı açılsın mı?"))return;auth.signOut().then(function(){if(u){["cuzdanim","yatirim-takip-v2","yatirim-takip-v1","cuzdanim_lastacc","cuzdanim_cc","cuzdanim_undo","cuzdanim_bio"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}location.reload()})};
 })();
 </script>
 <script>
